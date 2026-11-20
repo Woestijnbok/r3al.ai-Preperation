@@ -8,9 +8,9 @@
 
 ### What I learned
 - Timing the GPU work without synchronizing the CPU would only time the CPU queueing time since GPU work is asynchronous (torch.cuda.synchronize()).
-- You should always do a warmup run before measuring any times.
+- You should always do a warmup run before measuring any times you could be paying first time costs should run multiple warm up runs until timings stabilize.
 - You can have smaller numeric formats but that doesn't necesarly mean faster compute time since this only saves VRAM and will mostly help with memory bound issues. Could help compute time if the kernels of the GPU support them and use them faster.
-- Compute bound happens when the calculations are the slow part (kernels) and memory bound happens when the data from the VRAM isn't transported fast enough bandwidth of the GPU.
+- Compute bound happens when the calculations are the slow part (kernels) and memory bound happens when the data from the VRAM isn't transported fast enough bandwidth of the GPU. Which one is hit first is decied by arithmic intensity = FLOP's / bytes moved from memory
 - nvidia-smi is used to monitor the GPU not profile it.
 
 ### Open questions / next
