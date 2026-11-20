@@ -1,0 +1,12 @@
+# Python environment (rebuild with `uv sync`)
+.venv/
+__pycache__/
+*.pyc
+
+# Windows metadata copied in from Explorer
+*:Zone.Identifier
+
+# Large profiler traces (commit a summary in the week's README instead)
+*.pt.trace.json
+*.nsys-rep
+*.ncu-rep
