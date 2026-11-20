@@ -1,42 +1,26 @@
-## 2026-11-17 — Week 0: environment + first GPU measurements
+## Week 0 Reflection
 
 ### Done
-- Installed WSL2 (Ubuntu 24.04), git, build-essential, uv.
-- Created project `~/r3al-prep` with torch, numpy, pandas, pyyaml.
-- hello_gpu.py: confirmed CUDA works on my RTX 3060 (12 GB).
-- precision_test.py: matmul 8192² at different number formats.
-
-### Results (RTX 3060, single run, with warm-up)
-| Format   | Matrix size | Measured      | Official peak |
-|----------|-------------|---------------|---------------|
-| float32  | 268 MB      | 9.6 TFLOPS    | ~12.7         |
-| tf32     | 268 MB      | 13.4 TFLOPS   | ~12.7         |
-| bfloat16 | 134 MB      | 26.3 TFLOPS   | ~25           |
-| float16  | 134 MB      | 26.8 TFLOPS   | ~25           |
-| int8     | 67 MB       | 22.3 TOPS     | ~100          |
+- Installed WSL, git, pytorch, cude, uv.
+- hello_gpu.py confirmed CUDA works on my RTX 3060 (12 GB).
+- precision_test.py shows the different TFLOPS per numeric format
+- environment_information.py prints the different versions of hard and software
 
 ### What I learned
-- GPU work is asynchronous: without torch.cuda.synchronize() you only
-  time the CPU queueing work (like submitting a command buffer).
-- First call includes one-time setup -> always warm up before timing.
-- FP16 above spec: GPU boost clock runs higher than advertised.
-  Clocks must be recorded with every benchmark.
-- Smaller formats always save VRAM, but are only faster to *compute*
-  if the hardware AND the kernel support them (TF32 vs FP32, int8 result).
-- Compute-bound vs memory-bound: speed = slowest of math or data loading.
-  RTX 3060 tipping point ≈ 75 ops/byte (27 TFLOPS / 360 GB/s).
-  Big matmul = compute-bound; LLM decode = memory-bound -> that's why
-  quantization and batching increase users per GPU.
-- nvidia-smi = monitoring (Task Manager), not profiling (Nsight).
+- Timing the GPU work without synchronizing the CPU would only time the CPU queueing time since GPU work is asynchronous (torch.cuda.synchronize()).
+- You should always do a warmup run before measuring any times.
+- You can have smaller numeric formats but that doesn't necesarly mean faster compute time since this only saves VRAM and will mostly help with memory bound issues. Could help compute time if the kernels of the GPU support them and use them faster.
+- Compute bound happens when the calculations are the slow part (kernels) and memory bound happens when the data from the VRAM isn't transported fast enough bandwidth of the GPU.
+- nvidia-smi is used to monitor the GPU not profile it.
 
 ### Open questions / next
-- Why is int8 so slow? Hypothesis: torch._int_mm doesn't use the fast
-  tensor-core kernel on Ampere. To check with torch.profiler kernel names.
+- Why is int8 so slow maybe something to do with the kernel being used.
 - Repeat runs 3x to see the spread before trusting small differences.
 
 ### AI tool use
-- Used Claude to plan prep and debug setup: apt in Windows cmd instead of
-  WSL, uv not on PATH, running the script outside the project folder.
-- Where it was wrong or unverified: it first reconstructed a "week 0"
-  plan that didn't match the original one (I had to enable chat search).
-  The int8 explanation is still a hypothesis, not checked.
+- Used Claude for mainly everthing this week trying to find a workflow that's both fast and accurate can't just 100% trust claude, should find a fast and realible way to also learn instead of copy-paste and trust Claude.
+
+### What went wrong
+- Had a lot of trouble understanding all the different installs and what actually does what and why i need it probaly spend more time on Week 0 preperations than anticipated.
+- As mentioned before Claude code is really usefull and speeds things up but can be dangerous in regards to actually understanding concepts properly.
+- Still need wrap my head around more AI concepts and terms.
