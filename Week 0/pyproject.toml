@@ -1,0 +1,16 @@
+[project]
+name = "r3al-prep"
+version = "0.1.0"
+description = "r3al.ai preparation: GPU environment and first measurements"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "torch>=2.15",
+    "numpy>=2.5",
+    "pandas>=3.1",
+    "pyyaml>=6.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"
