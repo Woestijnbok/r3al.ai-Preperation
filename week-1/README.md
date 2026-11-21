@@ -2,34 +2,31 @@
 
 ### Plan
 
-* \[ ] Primer ch. 1–2 (tokens, attention, GQA, prefill vs decode, KV cache, roofline). Slides Part II/IV only where the primer is thin.
-* \[ ] Karpathy "Let's build GPT": type it myself in `train.py`. No AI-written code; Claude only explains errors or quizzes me afterwards.
-* \[ ] Extension: add a KV cache to `generate()`.
-
-  * \[ ] Time with vs without cache at a few context lengths (synchronize, warmup, 3 repeats).
-  * \[ ] Time prefill (first forward pass) and decode (per-token steps) separately.
-* \[ ] KV-cache calculations (below).
-* \[ ] vLLM/PagedAttention paper: sections 1–4 + figures.
-* \[ ] Speculative decoding paper: the algorithm and why acceptance keeps the output distribution exact.
+* Primer chapter 1 and 2.
+* Karpathy "Let's build GPT" watched full video and cloned repository.
+* Used Claude Code to add the KV Cahce extension.
+* Time with vs without cache at a few context lengths & GPU vs CPU
+* KV-cache calculations (below).
+* Parameter weight calculations.
+* Read Efficient Memory Management for Large Language Model Serving with PagedAttention paper.
+* Read Fast Inference from Transformers via Speculative Decoding paper.
 
 ### KV-cache calculations
 
-Formula: KV bytes/token = 2 × layers × KV heads × head dim × bytes/element. Leave ≥ 10% VRAM headroom.
+Formula: KV bytes/token = 2 × layers × KV heads × head dim × bytes/element.
 
 |Model|Layers|KV heads|Head dim|dtype|KiB/token|Weights (GB)|
 |-|-|-|-|-|-|-|
-|Llama-3-8B|32|8|128|FP16|||
-|Qwen2.5-1.5B|28|2|128|BF16|||
+|Llama-3-8B|32|8|128|FP16|128|16|
+|Qwen2.5-1.5B|28|2|128|BF16|28|3|
 
-Long-document users (\~6,500 tokens) that fit:
+Long-document users (\~6,500 tokens) that fit, leave ≥ 10% VRAM headroom.
 
 |GPU|Llama-3-8B|Qwen2.5-1.5B|
 |-|-|-|
-|RTX 3060, 12 GB|||
-|24 GB|||
-|80 GB|||
-
-Prediction for week 2: Qwen2.5-1.5B batch-1 decode ceiling on the 3060 ≈ 360 GB/s ÷ weight bytes = \_\_\_ tokens/s.
+|RTX 3060, 12 GB|0|41|
+|24 GB|6|99|
+|80 GB|65|370|
 
 ### Measurements (KV-cache extension)
 
@@ -60,26 +57,35 @@ Verify passed on both: identical generated text, max logits difference 3.1e-06.
 
 ## Week 1 Reflection
 
-### Done
-
-* 
-
 ### What I learned
 
 * KV cache only really helped if we ran this small model on the CPU since there it was compute bound and thus the bigger the prompt the larger the compute become and the more rewarding the KV cache become
 * GPU was never compute or memory bound here using the small model that's why there is almost no difference between having a kv chache or not it was always overhead/ call bound aka python sending instructions to the gpu
-* KV cache helps storing the key and value of the previous token's that were generated and of the prompt instead of doing it everytime for all tokens per new output token.
+* KV cache helps storing the key and value of the previous token's that were generated and of the prompt instead of doing it everytime for all tokens per new output token. It would also run the whole model again per token if not using KV cache.
+* KV Cache in KiB/Token calculation parameter weight calculation.
+* The KV Cache and parameter weight is not the only thing that uses the VRAM so can't just conclude Cmax based on those values.
+* Before PagedAttention huge KV-Cache blocks per user would be stored even tho mostly it was never fully used sometimes user prompt would be to small since we couldn't guess of long the answer would be and never used or would be half empty for a long time until used. Also there would be gaps between those block to small to fit another in so that memory couldn't be used overall a lot of unused memory
+* PagedAttention split those huge KV-Cache blocks into smaller ones that didn't need to be placed after each other but could be looked up using a virtual table. If the user needed more memory a new block was created way more memory efficient. Also possible for different users to share to smaller blocks when they share the same info / context/ prefix
+* Increased user in memory since more users could fit their KV-Cache at the same time
+* Speculative decoding during decoding we are memory bound not compute bound since we generate token per token, but we can use a small model to guess the next x tokens and make the big model check those guesses if it agrees we keep going if it doesn't the big model picks the next token and removes the remaining guesses -> repeat cycle. This works since we are not compute bound and can do some calculations while we wait for the data.
+* The big model checks all guesses in one pass checking 4 tokens is cheaper or about the same as generating 1 for the big model.
+* The quality of the tokens is exactly the same.
+*This is only works if we are not compute bound and also increases the VRAM usage and thus could reduce the CMax by hindering KV_Cache
+* Cmax can also be limited by latency before being memory bound
+
 
 ### Open questions / next
 
 * Why is int8 slow? (carried over from week 0, park until week 4 quantization)
 * How does CUDA graphs fix the GPU part of call bound
+* Why is the quality of the speculative decoding of tokens the same
 
 ### AI tool use
 
-* 
+* Claude code again for most of the code generation and measurements, KV Calculations were done by me.
+* Used claude to summarize what was usefull for me in the 2 papers.
 
 ### What went wrong
 
-* 
+* Understanding the full video about making a GPT but starting to understand some of the recurring terms like KV-Cache and why it's useful.
 
