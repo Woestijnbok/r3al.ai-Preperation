@@ -10,3 +10,8 @@ __pycache__/
 *.pt.trace.json
 *.nsys-rep
 *.ncu-rep
+
+# Model checkpoints and generated datasets (too big for GitHub; rebuild with prepare.py / train.py)
+out-*/
+*.pt
+*.bin
