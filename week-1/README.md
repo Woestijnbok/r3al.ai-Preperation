@@ -55,6 +55,8 @@ Verify passed on both: identical generated text, max logits difference 3.1e-06.
 |128|12.02 (10.53–13.18)|4.36 (3.96–4.71)|2.76x|9.03|4.33 (3.78–5.16)|
 |192|13.01 (12.94–15.70)|3.97 (3.87–5.57)|3.27x|12.31|3.92 (3.85–4.45)|
 
+RTX 3060 has about 360GB/s bandwith so would handle about 120tokens/s on Qwen (360/3).
+
 ## Week 1 Reflection
 
 ### What I learned
@@ -70,7 +72,7 @@ Verify passed on both: identical generated text, max logits difference 3.1e-06.
 * Speculative decoding during decoding we are memory bound not compute bound since we generate token per token, but we can use a small model to guess the next x tokens and make the big model check those guesses if it agrees we keep going if it doesn't the big model picks the next token and removes the remaining guesses -> repeat cycle. This works since we are not compute bound and can do some calculations while we wait for the data.
 * The big model checks all guesses in one pass checking 4 tokens is cheaper or about the same as generating 1 for the big model.
 * The quality of the tokens is exactly the same.
-*This is only works if we are not compute bound and also increases the VRAM usage and thus could reduce the CMax by hindering KV_Cache
+* This is only works if we are not compute bound and also increases the VRAM usage and thus could reduce the CMax by hindering KV_Cache
 * Cmax can also be limited by latency before being memory bound
 
 
