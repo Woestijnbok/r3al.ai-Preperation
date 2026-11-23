@@ -307,36 +307,42 @@ def print_table(rows: list[tuple[str, dict, dict]]) -> None:
                 print(f"  warning: {w}")
 
 
+def analyze_run(run_dir: Path) -> tuple[dict, dict]:
+    """Compute metrics for ONE run folder and write metrics.json and
+    per_request.jsonl into it. Returns (manifest, summary).
+    sweep.py imports and calls this function directly."""
+    manifest, records = load_run(run_dir)
+    summary, per_req = summarize(manifest, records)
+
+    # metrics.json: the summary plus exactly HOW it was computed, so a
+    # number can always be traced back to its definition and code version.
+    (run_dir / "metrics.json").write_text(json.dumps({
+        "run_id": manifest["run_id"],
+        "workload": manifest["args"]["workload"],
+        "concurrency": manifest["args"]["concurrency"],
+        "slo": SLO,
+        "method": METHOD,
+        "metrics_script_sha256": hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+        "summary": summary,
+    }, indent=2))
+    with open(run_dir / "per_request.jsonl", "w") as f:
+        for m in per_req:
+            f.write(json.dumps(m) + "\n")
+    return manifest, summary
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description="Compute serving metrics from loadgen.py run folders (week 2, task 3).")
     p.add_argument("runs", nargs="+", help="one or more run folders (week-2/results/...)")
     args = p.parse_args()
 
-    script_hash = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
     rows = []
     for run in args.runs:
         run_dir = Path(run)
         if not (run_dir / "manifest.json").exists():
             print(f"skipping {run_dir}: no manifest.json (unfinished run?)", file=sys.stderr)
             continue
-        manifest, records = load_run(run_dir)
-        summary, per_req = summarize(manifest, records)
-
-        # metrics.json: the summary plus exactly HOW it was computed, so a
-        # number can always be traced back to its definition and code version.
-        (run_dir / "metrics.json").write_text(json.dumps({
-            "run_id": manifest["run_id"],
-            "workload": manifest["args"]["workload"],
-            "concurrency": manifest["args"]["concurrency"],
-            "slo": SLO,
-            "method": METHOD,
-            "metrics_script_sha256": script_hash,
-            "summary": summary,
-        }, indent=2))
-        with open(run_dir / "per_request.jsonl", "w") as f:
-            for m in per_req:
-                f.write(json.dumps(m) + "\n")
-
+        manifest, summary = analyze_run(run_dir)
         rows.append((run_dir.name, manifest, summary))
 
     if rows:
