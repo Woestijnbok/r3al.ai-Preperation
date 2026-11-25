@@ -1,0 +1,551 @@
+W1125 13:52:06.853000 7227 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1125 13:52:06.854000 7227 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1125 13:52:06.854000 7227 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(APIServer pid=7227) INFO 11-25 13:52:16 [startup.py:38] 
+(APIServer pid=7227) INFO 11-25 13:52:16 [startup.py:38]        █     █     █▄   ▄█
+(APIServer pid=7227) INFO 11-25 13:52:16 [startup.py:38]  ▄▄ ▄█ █     █     █ ▀▄▀ █  version 0.33.0
+(APIServer pid=7227) INFO 11-25 13:52:16 [startup.py:38]   █▄█▀ █     █     █     █  model   Qwen/Qwen2.5-1.5B-Instruct
+(APIServer pid=7227) INFO 11-25 13:52:16 [startup.py:38]    ▀▀  ▀▀▀▀▀ ▀▀▀▀▀ ▀     ▀
+(APIServer pid=7227) INFO 11-25 13:52:16 [startup.py:38] 
+(APIServer pid=7227) INFO 11-25 13:52:16 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen2.5-1.5B-Instruct', 'host': '127.0.0.1', 'model': 'Qwen/Qwen2.5-1.5B-Instruct', 'dtype': 'bfloat16', 'revision': '989aa7980e4cf806f80c7fef2b1adb7bc71aa306', 'max_model_len': 8192, 'served_model_name': ['qwen2.5-1.5b'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.85, 'kv_cache_memory_bytes': 6509378560, 'profiler_config': ProfilerConfig(profiler='torch', torch_profiler_dir='/home/artuur/r3al.ai-Preperation/week-3/profiling/captures/20261125-135203/raw', torch_profiler_activities=None, proton_profiler_dir='', proton_context='shadow', proton_data='tree', proton_backend=None, proton_mode=None, proton_hook=None, proton_output_format=None, proton_graph_attribution=False, torch_profiler_with_stack=False, torch_profiler_with_flops=False, torch_profiler_use_gzip=True, torch_profiler_dump_cuda_time_total=True, torch_profiler_record_shapes=False, torch_profiler_with_memory=False, capture_torch_profiler=False, detailed_trace_annotation=False, ignore_frontend=False, delay_iterations=0, max_iterations=0, warmup_iterations=0, active_iterations=5, wait_iterations=0)}
+(APIServer pid=7227) INFO 11-25 13:52:16 [model.py:744] Resolved architecture: Qwen2ForCausalLM
+(APIServer pid=7227) INFO 11-25 13:52:16 [model.py:2170] Using max model len 8192
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(APIServer pid=7227) INFO 11-25 13:52:16 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1269.80it/s]
+W1125 13:52:22.729000 7274 torch/_opaque_base.py:6] torch._opaque_base is deprecated, use torch._custom_class_base instead
+W1125 13:52:22.729000 7274 torch/_library/opaque_object.py:288] register_opaque_type is deprecated, use register_custom_class instead
+W1125 13:52:22.730000 7274 torch/_library/opaque_object.py:211] typ='value' is deprecated, use typ='constant' instead
+(EngineCore pid=7274) INFO 11-25 13:52:26 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, tokenizer_revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, trust_remote_code=False, dtype=torch.bfloat16, max_seq_len=8192, download_dir=None, load_format=auto, tensor_parallel_size=1, pipeline_parallel_size=1, data_parallel_size=1, decode_context_parallel_size=1, dcp_comm_backend=ag_rs, disable_custom_all_reduce=False, quantization=None, quantization_config=None, enforce_eager=False, aux_output_config=AuxOutputConfig(enable_return_routed_experts=False, max_bytes=None), kv_cache_dtype=auto, device_config=cuda, structured_outputs_config=StructuredOutputsConfig(backend='auto', disable_any_whitespace=False, disable_additional_properties=False, reasoning_parser='', reasoning_parser_plugin='', enable_in_reasoning=False), observability_config=ObservabilityConfig(show_hidden_metrics_for_version=None, otlp_traces_endpoint=None, collect_detailed_traces=None, per_request_spec_decode_metrics='none', kv_cache_metrics=False, kv_cache_metrics_sample=0.01, custom_histogram_buckets=None, cudagraph_metrics=False, enable_layerwise_nvtx_tracing=False, enable_mfu_metrics=False, enable_mm_processor_stats=False, enable_logging_iteration_details=False, jit_monitor_mode='warn', jit_monitor_verbose=False), seed=0, served_model_name=qwen2.5-1.5b, enable_prefix_caching=True, enable_chunked_prefill=True, pooler_config=None, compilation_config={'mode': <CompilationMode.VLLM_COMPILE: 3>, 'debug_dump_path': None, 'cache_dir': '', 'compile_cache_save_format': 'binary', 'backend': 'inductor', 'custom_ops': ['none'], 'ir_enable_torch_wrap': True, 'splitting_ops': ['vllm::unified_attention_with_output', 'vllm::unified_mla_attention_with_output', 'vllm::mamba_mixer2', 'vllm::mamba_mixer', 'vllm::short_conv', 'vllm::qwen4_exp_ple_short_conv', 'vllm::qwen4_exp_qsa_with_output', 'vllm::qwen4_exp_qsa_prepare_with_output', 'vllm::linear_attention', 'vllm::qwen_gdn_attention_core', 'vllm::qwen_gdn_attention_core_fused_norm_packed', 'vllm::gdn_attention_core_xpu', 'vllm::olmo_hybrid_gdn_full_forward', 'vllm::sparse_attn_indexer', 'vllm::rocm_aiter_sparse_attn_indexer', 'vllm::deepseek_v4_attention', 'vllm::hpc_rope_norm_forward', 'vllm::unified_kv_cache_update', 'vllm::unified_mla_kv_cache_update'], 'compile_mm_encoder': False, 'cudagraph_mm_encoder': False, 'encoder_cudagraph_token_budgets': [], 'encoder_cudagraph_max_vision_items_per_batch': 0, 'encoder_cudagraph_max_frames_per_batch': None, 'cudagraph_decoder_replay': True, 'decoder_replay_cudagraph_capture_sizes': [], 'decoder_replay_trim_threshold': 768, 'compile_sizes': [], 'compile_ranges_endpoints': [2048], 'inductor_compile_config': {'enable_auto_functionalized_v2': False, 'combo_kernels': True, 'benchmark_combo_kernel': True}, 'inductor_passes': {}, 'cudagraph_mode': <CUDAGraphMode.FULL_AND_PIECEWISE: (2, 1)>, 'cudagraph_num_of_warmups': 1, 'cudagraph_capture_sizes': [1, 2, 4, 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 88, 96, 104, 112, 120, 128, 136, 144, 152, 160, 168, 176, 184, 192, 200, 208, 216, 224, 232, 240, 248, 256, 272, 288, 304, 320, 336, 352, 368, 384, 400, 416, 432, 448, 464, 480, 496, 512], 'cudagraph_copy_inputs': False, 'cudagraph_specialize_lora': True, 'use_inductor_graph_partition': False, 'pass_config': {'fuse_norm_quant': False, 'fuse_act_quant': False, 'fuse_attn_quant': False, 'fuse_allreduce_rms': False, 'enable_qk_norm_rope_fusion': False, 'fuse_rope_kvcache_cat_mla': False, 'fuse_act_padding': False, 'fuse_qk_norm_rope_kvcache': False}, 'max_cudagraph_capture_size': 512, 'dynamic_shapes_config': {'type': <DynamicShapesType.BACKED: 'backed'>, 'evaluate_guards': False, 'assume_32_bit_indexing': False}, 'local_cache_dir': None, 'fast_moe_cold_start': False, 'static_all_moe_layers': []}, kernel_config=KernelConfig(ir_op_priority=IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native']), enable_flashinfer_autotune=True, enable_rocm_segmented_attn_autotune=False, enable_cutedsl_warmup=True, enable_jit_warmup=True, monokernel=False, moe_backend='auto', sparse_indexer_topk_backend='auto', linear_backend='auto', linear_backend_per_quant=None)
+(EngineCore pid=7274) INFO 11-25 13:52:29 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_19f2ae616d0c4fdc9fb89ed5f437c943 backend=nccl
+(EngineCore pid=7274) INFO 11-25 13:52:29 [parallel_state.py:2385] rank 0 in world size 1 is assigned as DP rank 0, PP rank 0, PCP rank 0, TP rank 0, ETP rank 0, EP rank N/A, EPLB rank N/A
+(EngineCore pid=7274) INFO 11-25 13:52:29 [gpu_worker.py:513] Using V2 Model Runner
+(EngineCore pid=7274) WARNING 11-25 13:52:29 [buffer_utils.py:50] Pinned memory is not available on this platform; falling back to device memory for UVA buffers.
+(EngineCore pid=7274) INFO 11-25 13:52:30 [model_runner.py:399] Loading model from scratch...
+(EngineCore pid=7274) INFO 11-25 13:52:31 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].
+(EngineCore pid=7274) INFO 11-25 13:52:31 [flash_attn.py:1122] Using FlashAttention version 2
+(EngineCore pid=7274) INFO 11-25 13:52:31 [base_loader.py:82] Initializing model took 1.572521 seconds
+(EngineCore pid=7274) INFO 11-25 13:52:32 [weight_utils.py:1144] Filesystem type for checkpoints: EXT4. Checkpoint size: 2.88 GiB. Available RAM: 4.90 GiB.
+(EngineCore pid=7274) INFO 11-25 13:52:32 [weight_utils.py:1167] Auto-prefetch is disabled because the filesystem (EXT4) is not a recognized network FS (NFS/Lustre). If you want to force prefetching, start vLLM with --safetensors-load-strategy=prefetch.
+Loading safetensors checkpoint shards:   0% Completed | 0/1 [00:00<?, ?it/s]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.94s/it]
+Loading safetensors checkpoint shards: 100% Completed | 1/1 [00:01<00:00,  1.94s/it]
+
+(EngineCore pid=7274) INFO 11-25 13:52:34 [default_loader.py:506] Loading weights took 1.97 seconds
+(EngineCore pid=7274) INFO 11-25 13:52:35 [model_runner.py:428] Model loading took 2.98 GiB memory and 5.245243 seconds
+(EngineCore pid=7274) INFO 11-25 13:52:35 [topk_topp_sampler.py:121] FlashInfer top-p/top-k sampling disabled via VLLM_USE_FLASHINFER_SAMPLER=0.
+(EngineCore pid=7274) INFO 11-25 13:52:35 [torch_utils.py:281] Reducing Torch threads from 8 to 1 for serving. Set OMP_NUM_THREADS in the external environment to override.
+(EngineCore pid=7274) INFO 11-25 13:52:35 [utils.py:381] Using LBNHC KV cache layout.
+(EngineCore pid=7274) INFO 11-25 13:52:37 [caching.py:342] reconstructed serializable fn from standalone compile artifacts. num_artifacts=3 num_submods=29
+(EngineCore pid=7274) INFO 11-25 13:52:37 [decorators.py:326] [backbone] Directly load AOT compilation from path /home/artuur/.cache/vllm/torch_compile_cache/torch_aot_compile/92fd9a7f91241dfb04b823617e8e8cb505f3dbb433a244da001a9bff82509a23/rank_0_0/model
+(EngineCore pid=7274) INFO 11-25 13:52:37 [monitor.py:62] [backbone] torch.compile took 0.21 s in total
+(EngineCore pid=7274) INFO 11-25 13:52:37 [monitor.py:91] [backbone] Initial profiling/warmup run took 0.02 s
+(EngineCore pid=7274) INFO 11-25 13:52:38 [gpu_worker.py:676] Initial free memory 10.93 GiB, reserved 6.06 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial free memory between the current run and the previous run where kv_cache_memory_bytes is suggested and update it correspondingly.
+(EngineCore pid=7274) INFO 11-25 13:52:38 [kv_cache_utils.py:1147] GPU KV cache size: 227,024 tokens, Maximum concurrency for 8,192 tokens per request: 27.71x
+(EngineCore pid=7274) INFO 11-25 13:52:38 [kernel_warmup.py:179] JIT kernel warmup starting.
+(EngineCore pid=7274) INFO 11-25 13:52:38 [kernel_warmup.py:192] JIT kernel warmup finished in 0.00s.
+Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]Capturing CUDA graphs (PIECEWISE):   2%|▏         | 1/51 [00:00<00:07,  6.27it/s]Capturing CUDA graphs (PIECEWISE):   4%|▍         | 2/51 [00:00<00:07,  6.43it/s]Capturing CUDA graphs (PIECEWISE):   6%|▌         | 3/51 [00:00<00:07,  6.52it/s]Capturing CUDA graphs (PIECEWISE):   8%|▊         | 4/51 [00:00<00:08,  5.51it/s]Capturing CUDA graphs (PIECEWISE):  10%|▉         | 5/51 [00:00<00:08,  5.60it/s]Capturing CUDA graphs (PIECEWISE):  12%|█▏        | 6/51 [00:01<00:07,  5.80it/s]Capturing CUDA graphs (PIECEWISE):  14%|█▎        | 7/51 [00:01<00:07,  6.03it/s]Capturing CUDA graphs (PIECEWISE):  16%|█▌        | 8/51 [00:01<00:06,  6.15it/s]Capturing CUDA graphs (PIECEWISE):  18%|█▊        | 9/51 [00:01<00:06,  6.38it/s]Capturing CUDA graphs (PIECEWISE):  20%|█▉        | 10/51 [00:01<00:06,  6.60it/s]Capturing CUDA graphs (PIECEWISE):  22%|██▏       | 11/51 [00:01<00:05,  6.73it/s]Capturing CUDA graphs (PIECEWISE):  24%|██▎       | 12/51 [00:01<00:05,  6.76it/s]Capturing CUDA graphs (PIECEWISE):  25%|██▌       | 13/51 [00:02<00:05,  6.88it/s]Capturing CUDA graphs (PIECEWISE):  27%|██▋       | 14/51 [00:02<00:05,  6.93it/s]Capturing CUDA graphs (PIECEWISE):  29%|██▉       | 15/51 [00:02<00:05,  7.03it/s]Capturing CUDA graphs (PIECEWISE):  31%|███▏      | 16/51 [00:02<00:04,  7.05it/s]Capturing CUDA graphs (PIECEWISE):  35%|███▌      | 18/51 [00:02<00:03,  8.58it/s]Capturing CUDA graphs (PIECEWISE):  39%|███▉      | 20/51 [00:02<00:03,  9.42it/s]Capturing CUDA graphs (PIECEWISE):  43%|████▎     | 22/51 [00:02<00:02, 10.05it/s]Capturing CUDA graphs (PIECEWISE):  47%|████▋     | 24/51 [00:03<00:02, 10.60it/s]Capturing CUDA graphs (PIECEWISE):  51%|█████     | 26/51 [00:03<00:02, 11.15it/s]Capturing CUDA graphs (PIECEWISE):  55%|█████▍    | 28/51 [00:03<00:01, 11.66it/s]Capturing CUDA graphs (PIECEWISE):  59%|█████▉    | 30/51 [00:03<00:01, 11.97it/s]Capturing CUDA graphs (PIECEWISE):  63%|██████▎   | 32/51 [00:03<00:01, 12.15it/s]Capturing CUDA graphs (PIECEWISE):  67%|██████▋   | 34/51 [00:03<00:01, 12.84it/s]Capturing CUDA graphs (PIECEWISE):  71%|███████   | 36/51 [00:04<00:01, 13.51it/s]Capturing CUDA graphs (PIECEWISE):  75%|███████▍  | 38/51 [00:04<00:00, 13.73it/s]Capturing CUDA graphs (PIECEWISE):  78%|███████▊  | 40/51 [00:04<00:00, 14.02it/s]Capturing CUDA graphs (PIECEWISE):  82%|████████▏ | 42/51 [00:04<00:00, 14.33it/s]Capturing CUDA graphs (PIECEWISE):  86%|████████▋ | 44/51 [00:04<00:00, 14.40it/s]Capturing CUDA graphs (PIECEWISE):  90%|█████████ | 46/51 [00:04<00:00, 14.74it/s]Capturing CUDA graphs (PIECEWISE):  94%|█████████▍| 48/51 [00:04<00:00, 14.48it/s]Capturing CUDA graphs (PIECEWISE):  98%|█████████▊| 50/51 [00:05<00:00, 13.86it/s]Capturing CUDA graphs (PIECEWISE): 100%|██████████| 51/51 [00:05<00:00,  9.97it/s]
+Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]Capturing CUDA graphs (FULL):   6%|▌         | 2/35 [00:00<00:01, 17.73it/s]Capturing CUDA graphs (FULL):  11%|█▏        | 4/35 [00:00<00:01, 17.95it/s]Capturing CUDA graphs (FULL):  17%|█▋        | 6/35 [00:00<00:01, 18.01it/s]Capturing CUDA graphs (FULL):  23%|██▎       | 8/35 [00:00<00:01, 18.19it/s]Capturing CUDA graphs (FULL):  29%|██▊       | 10/35 [00:00<00:01, 18.35it/s]Capturing CUDA graphs (FULL):  37%|███▋      | 13/35 [00:00<00:01, 18.90it/s]Capturing CUDA graphs (FULL):  46%|████▌     | 16/35 [00:00<00:00, 19.43it/s]Capturing CUDA graphs (FULL):  54%|█████▍    | 19/35 [00:00<00:00, 21.43it/s]Capturing CUDA graphs (FULL):  63%|██████▎   | 22/35 [00:01<00:00, 21.61it/s]Capturing CUDA graphs (FULL):  71%|███████▏  | 25/35 [00:01<00:00, 23.37it/s]Capturing CUDA graphs (FULL):  80%|████████  | 28/35 [00:01<00:00, 24.72it/s]Capturing CUDA graphs (FULL):  89%|████████▊ | 31/35 [00:01<00:00, 23.67it/s]Capturing CUDA graphs (FULL):  97%|█████████▋| 34/35 [00:01<00:00, 25.18it/s]Capturing CUDA graphs (FULL): 100%|██████████| 35/35 [00:01<00:00, 22.07it/s]
+(EngineCore pid=7274) INFO 11-25 13:52:46 [model_runner.py:1163] Graph capturing finished in 7 secs, took 0.32 GiB
+(EngineCore pid=7274) INFO 11-25 13:52:47 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.
+(EngineCore pid=7274) INFO 11-25 13:52:47 [core.py:405] init engine (profile, create kv cache, warmup model) took 12.45 s (compilation: 0.21 s)
+Fetching 9 files:   0%|          | 0/9 [00:00<?, ?it/s]Fetching 9 files: 100%|██████████| 9/9 [00:00<00:00, 1545.62it/s]
+(APIServer pid=7227) INFO 11-25 13:52:47 [wrapper.py:794] Torch profiler enabled. AsyncLLM CPU traces will be collected under /home/artuur/r3al.ai-Preperation/week-3/profiling/captures/20261125-135203/raw
+(APIServer pid=7227) INFO 11-25 13:52:47 [wrapper.py:248] Torch profiling enabled. Traces will be saved to: /home/artuur/r3al.ai-Preperation/week-3/profiling/captures/20261125-135203/raw
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+(EngineCore pid=7274) INFO 11-25 13:52:48 [kernel.py:480] Final IR op priority after setting platform defaults: IrOpPriorityConfig(rms_norm=['native'], fused_add_rms_norm=['native'], gelu_and_mul_sparse=['triton', 'native'])
+(APIServer pid=7227) INFO 11-25 13:52:48 [entry.py:135] Supported tasks: ['generate']
+(APIServer pid=7227) WARNING 11-25 13:52:48 [api_router.py:63] Profiler with mode 'torch' is enabled in the API server. This should ONLY be used for local development!
+(APIServer pid=7227) INFO 11-25 13:52:48 [factories.py:105] Scale-out endpoints are disabled. Restart vllm serve with --enable-scale-out to enable them.
+(APIServer pid=7227) INFO 11-25 13:52:48 [hf.py:736] Detected the chat template content format to be 'string'. You can set `--chat-template-content-format` to override this.
+(APIServer pid=7227) INFO 11-25 13:52:49 [entry.py:139] Starting vLLM server on http://127.0.0.1:8000
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:188] Available routes are:
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /openapi.json, Methods: GET, HEAD
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /docs, Methods: GET, HEAD
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /docs/oauth2-redirect, Methods: GET, HEAD
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /redoc, Methods: GET, HEAD
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /load, Methods: GET
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /version, Methods: GET
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /kv_event_sources, Methods: GET
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /health, Methods: GET
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /metrics, Methods: GET
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /start_profile, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /stop_profile, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /tokenize, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /detokenize, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/models, Methods: GET
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/systemone, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/decisions, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /ping, Methods: GET
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /ping, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /invocations, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/chat/completions, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/chat/completions/batch, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/responses, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/responses/{response_id}, Methods: GET
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/responses/{response_id}/cancel, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/completions, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/messages, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/messages/count_tokens, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /generative_scoring, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /scale_elastic_ep, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /is_scaling_elastic_ep, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/chat/completions/render, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/messages/render, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/completions/render, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/responses/render, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/chat/completions/derender, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /v1/completions/derender, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /inference/v1/generate, Methods: POST
+(APIServer pid=7227) INFO 11-25 13:52:49 [launcher.py:197] Route: /inference/v1/abort_requests, Methods: POST
+INFO:     Started server process [7227]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:42484 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42494 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42506 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42518 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:52:57 [api_router.py:42] Starting profiler...
+(EngineCore pid=7274) INFO 11-25 13:52:57 [wrapper.py:248] Torch profiling enabled. Traces will be saved to: /home/artuur/r3al.ai-Preperation/week-3/profiling/captures/20261125-135203/raw
+USDT:2026-11-25 13:52:57 7274:7274 SyncActivityProfilerHandler.cpp:39] profiler_start
+ERROR: External init callback must run in same thread as registerClient (-792766784 != 1593614464)
+USDT:2026-11-25 13:52:57 7227:7739 SyncActivityProfilerHandler.cpp:39] profiler_start
+(APIServer pid=7227) INFO 11-25 13:52:57 [api_router.py:47] Profiler started.
+INFO:     127.0.0.1:42528 - "POST /start_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42538 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42538 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42538 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42544 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42550 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42558 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42538 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42544 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42550 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42558 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42538 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42538 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:52:59 [loggers.py:335] Engine 000: Avg prompt throughput: 87.5 tokens/s, Avg generation throughput: 35.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.3%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:42544 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42058 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:42066 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:53:09 [loggers.py:335] Engine 000: Avg prompt throughput: 150.0 tokens/s, Avg generation throughput: 85.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:42082 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:53:12 [api_router.py:53] Stopping profiler...
+USDT:2026-11-25 13:53:12 7227:7739 SyncActivityProfilerHandler.cpp:46] profiler_stop
+
+(APIServer pid=7227) INFO 11-25 13:53:12 [wrapper.py:98] Profiler stopped successfully.
+USDT:2026-11-25 13:53:12 7274:7274 SyncActivityProfilerHandler.cpp:46] profiler_stop
+(APIServer pid=7227) INFO 11-25 13:53:19 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 24.2 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=7227) INFO 11-25 13:53:29 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                   execute_context_0(0)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us       11.761s        85.56%       11.761s       9.833ms          1196  
+void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us        7.486s        54.47%        7.486s     215.819us         34688  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_...         0.00%       0.000us         0.00%       0.000us       0.000us        3.390s        24.66%        3.390s     101.226us         33488  
+                                               aten::mm         0.50%      62.764ms         0.71%      88.128ms      73.440us        1.718s        12.50%        1.718s       1.432ms          1200  
+void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us     816.015ms         5.94%     816.015ms      24.367us         33488  
+void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us     583.018ms         4.24%     583.018ms      17.410us         33488  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     322.521ms         2.35%     322.521ms       9.631us         33488  
+                 execute_context_1(500)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us     266.880ms         1.94%     266.880ms      66.720ms             4  
+void flash::flash_fwd_splitkv_combine_kernel<Flash_f...         0.00%       0.000us         0.00%       0.000us       0.000us     213.370ms         1.55%     213.370ms       6.372us         33488  
+                                      _topk_topp_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     154.634ms         1.13%     154.634ms     128.862us          1200  
+void cutlass::Kernel2<cutlass_80_tensorop_bf16_s1681...         0.00%       0.000us         0.00%       0.000us       0.000us     125.274ms         0.91%     125.274ms       1.119ms           112  
+ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us      83.007ms         0.60%      83.007ms     370.567us           224  
+                  triton_red_fused_fused_add_rms_norm_2         0.00%       0.000us         0.00%       0.000us       0.000us      71.426ms         0.52%      71.426ms       2.126us         33600  
+                  triton_red_fused_fused_add_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us      68.806ms         0.50%      68.806ms       2.048us         33600  
+void cublasLt::splitKreduce_kernel<32, 16, int, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us      63.543ms         0.46%      63.543ms       1.897us         33488  
+void vllm::reshape_and_cache_flash_kernel<__nv_bfloa...         0.00%       0.000us         0.00%       0.000us       0.000us      60.723ms         0.44%      60.723ms       1.807us         33600  
+                      triton_poi_fused_mul_silu_slice_1         0.00%       0.000us         0.00%       0.000us       0.000us      60.288ms         0.44%      60.288ms       1.794us         33600  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us      58.563ms         0.43%      58.563ms       1.808us         32400  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us      44.839ms         0.33%      44.839ms       1.384us         32400  
+                                          memcpy32_post         0.00%       0.000us         0.00%       0.000us       0.000us      31.612ms         0.23%      31.612ms       0.911us         34684  
+                                       cuLaunchKernelEx         1.99%     247.072ms         1.99%     247.072ms      18.577us      29.426ms         0.21%      29.426ms       2.212us         13300  
+                                            aten::copy_         1.65%     204.769ms         5.67%     704.896ms      27.419us      18.377ms         0.13%      18.377ms       0.715us         25708  
+ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_sta...         0.00%       0.000us         0.00%       0.000us       0.000us      16.032ms         0.12%      16.032ms     143.140us           112  
+                                            aten::index         1.00%     124.908ms         3.19%     397.139ms      66.190us      15.905ms         0.12%      15.905ms       2.651us          6000  
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us      11.762ms         0.09%      11.762ms       0.532us         22108  
+                                      _penalties_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       9.639ms         0.07%       9.639ms       8.032us          1200  
+                                _vllm_fa2_C::varlen_fwd         0.02%       2.567ms         0.05%       6.517ms      58.187us       7.843ms         0.06%       7.843ms      70.029us           112  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us       7.843ms         0.06%       7.843ms      70.029us           112  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       7.736ms         0.06%       7.736ms       2.149us          3600  
+                               cudaEventRecordWithFlags         0.15%      18.815ms         0.15%      18.815ms       3.920us       7.158ms         0.05%       7.158ms       1.491us          4800  
+                                        cudaGraphLaunch         4.29%     534.069ms         4.63%     575.592ms     438.714us       6.976ms         0.05%       6.976ms       5.317us          1312  
+                                    cudaStreamWaitEvent         0.02%       2.487ms         0.02%       2.487ms       2.073us       5.571ms         0.04%       5.571ms       4.643us          1200  
+                                  _gumbel_sample_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       5.517ms         0.04%       5.517ms       4.598us          1200  
+                                  cudaStreamIsCapturing         0.18%      22.164ms         0.18%      22.164ms       0.726us       5.030ms         0.04%       5.030ms       0.165us         30508  
+                                           aten::argmax         0.25%      31.018ms         0.42%      52.758ms      43.965us       4.938ms         0.04%       4.938ms       4.115us          1200  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       4.938ms         0.04%       4.938ms       4.115us          1200  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       4.861ms         0.04%       4.861ms       4.051us          1200  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us       4.197ms         0.03%       4.197ms       3.497us          1200  
+                   execute_context_0(0)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us       4.039ms         0.03%       4.039ms     504.868us             8  
+                                            aten::fill_         0.33%      41.301ms         1.07%     132.745ms      22.124us       3.376ms         0.02%       3.376ms       0.563us          6000  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       3.308ms         0.02%       3.308ms       2.756us          1200  
+                                    _temperature_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       3.189ms         0.02%       3.189ms       2.658us          1200  
+                          _compute_slot_mappings_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       3.143ms         0.02%       3.143ms       2.619us          1200  
+                                           _bias_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       3.009ms         0.02%       3.009ms       2.507us          1200  
+                                    _post_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       2.703ms         0.02%       2.703ms       2.252us          1200  
+         triton_red_fused__to_copy_embedding_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us       2.609ms         0.02%       2.609ms       2.174us          1200  
+                         Memcpy DtoH (Device -> Pinned)         0.00%       0.000us         0.00%       0.000us       0.000us       2.419ms         0.02%       2.419ms       1.008us          2400  
+                                           aten::gather         0.19%      23.350ms         0.35%      44.117ms      36.764us       2.347ms         0.02%       2.347ms       1.956us          1200  
+void at::native::_scatter_gather_elementwise_kernel<...         0.00%       0.000us         0.00%       0.000us       0.000us       2.347ms         0.02%       2.347ms       1.956us          1200  
+                            _gather_block_tables_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       2.322ms         0.02%       2.322ms       1.935us          1200  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       2.194ms         0.02%       2.194ms       0.914us          2400  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us       2.136ms         0.02%       2.136ms       1.780us          1200  
+                   _get_num_sampled_and_rejected_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.809ms         0.01%       1.809ms       1.508us          1200  
+               _combine_sampled_and_draft_tokens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.758ms         0.01%       1.758ms       1.465us          1200  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us       1.654ms         0.01%       1.654ms       1.378us          1200  
+                           _prepare_pos_seq_lens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.504ms         0.01%       1.504ms       1.253us          1200  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.182ms         0.01%       1.182ms       0.981us          1204  
+                                           aten::arange         0.18%      22.762ms         0.85%     105.889ms      44.120us       1.084ms         0.01%       2.168ms       0.903us          2400  
+void (anonymous namespace)::elementwise_kernel_with_...         0.00%       0.000us         0.00%       0.000us       0.000us       1.084ms         0.01%       1.084ms       0.903us          1200  
+                  _C_cache_ops::reshape_and_cache_flash         0.01%       1.477ms         0.03%       3.522ms      31.442us     818.722us         0.01%     818.722us       7.310us           112  
+                                       Memset (Unknown)         0.00%       0.000us         0.00%       0.000us       0.000us     300.118us         0.00%     300.118us       0.893us           336  
+                                    _apply_write_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     119.740us         0.00%     119.740us       1.302us            92  
+                                   cudaEventSynchronize        64.33%        8.001s        64.33%        8.001s       6.667ms      74.977us         0.00%      74.977us       0.062us          1200  
+                                      aten::index_fill_         0.00%     122.501us         0.00%     257.308us      32.163us      19.232us         0.00%      19.232us       2.404us             8  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      19.232us         0.00%      19.232us       2.404us             8  
+                                       _bincount_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      13.408us         0.00%      13.408us       3.352us             4  
+                         _prepare_prefill_inputs_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       5.856us         0.00%       5.856us       1.464us             4  
+                 execute_context_1(500)_generation_0(0)         0.12%      14.741ms         0.49%      60.796ms      15.199ms       0.000us         0.00%      12.905ms       3.226ms             4  
+                                            aten::slice         1.31%     163.224ms         1.73%     214.667ms       3.708us       0.000us         0.00%       0.000us       0.000us         57892  
+                                       aten::as_strided         0.57%      70.332ms         0.57%      70.332ms       0.998us       0.000us         0.00%       0.000us       0.000us         70468  
+                                Activity Buffer Request         0.48%      60.056ms         0.48%      60.283ms       1.945ms       0.000us         0.00%       1.089us       0.035us            31  
+                                        cudaMemcpyAsync         3.58%     445.506ms         3.61%     448.819ms      18.313us       0.000us         0.00%       0.000us       0.000us         24508  
+                                            aten::empty         0.45%      55.370ms         0.45%      55.370ms       6.269us       0.000us         0.00%       0.000us       0.000us          8832  
+                                               aten::to         0.10%      11.921ms         1.44%     179.370ms      18.311us       0.000us         0.00%       3.265ms       0.333us          9796  
+                                       aten::lift_fresh         0.02%       2.106ms         0.02%       2.106ms       0.345us       0.000us         0.00%       0.000us       0.000us          6096  
+                                          aten::detach_         0.00%      38.844us         0.00%      38.844us       0.405us       0.000us         0.00%       0.000us       0.000us            96  
+                                         aten::_to_copy         0.17%      21.321ms         1.35%     167.449ms      45.305us       0.000us         0.00%       3.265ms       0.883us          3696  
+                                    aten::empty_strided         0.38%      46.807ms         0.43%      53.642ms       8.641us       0.000us         0.00%       0.000us       0.000us          6208  
+                                       cudaLaunchKernel         3.64%     452.968ms         3.64%     452.968ms      28.604us       0.000us         0.00%       0.000us       0.000us         15836  
+                                          aten::resize_         0.05%       6.061ms         0.05%       6.061ms       5.051us       0.000us         0.00%       0.000us       0.000us          1200  
+                                            aten::zeros         0.05%       6.099ms         0.45%      56.587ms      47.156us       0.000us         0.00%       1.086ms       0.905us          1200  
+                                            aten::zero_         0.03%       3.806ms         0.34%      42.508ms      35.424us       0.000us         0.00%       1.086ms       0.905us          1200  
+                                           aten::unbind         0.05%       6.772ms         0.10%      12.336ms      10.280us       0.000us         0.00%       0.000us       0.000us          1200  
+                                           aten::select         0.07%       8.295ms         0.08%       9.444ms       3.935us       0.000us         0.00%       0.000us       0.000us          2400  
+                                              aten::max         0.08%       9.547ms         0.13%      16.764ms      13.970us       0.000us         0.00%       0.000us       0.000us          1200  
+                                             aten::item         0.03%       3.623ms         0.04%       4.575ms       3.812us       0.000us         0.00%       0.000us       0.000us          1200  
+                              aten::_local_scalar_dense         0.01%     952.300us         0.01%     952.300us       0.794us       0.000us         0.00%       0.000us       0.000us          1200  
+                                      Pregraph bytecode         0.00%     512.136us         0.00%     512.136us     128.034us       0.000us         0.00%       0.000us       0.000us             4  
+                          vllm::unified_kv_cache_update         0.04%       4.605ms         0.08%      10.470ms      93.481us       0.000us         0.00%     818.722us       7.310us           112  
+                                        aten::transpose         0.03%       3.632ms         0.05%       5.783ms       4.061us       0.000us         0.00%       0.000us       0.000us          1424  
+                                            aten::split         0.01%     658.183us         0.02%       2.244ms      10.019us       0.000us         0.00%       0.000us       0.000us           224  
+                                           aten::narrow         0.01%     702.049us         0.01%       1.586ms       3.541us       0.000us         0.00%       0.000us       0.000us           448  
+                                        aten::new_empty         0.05%       6.406ms         0.26%      32.054ms       8.144us       0.000us         0.00%       0.000us       0.000us          3936  
+                    vllm::unified_attention_with_output         0.08%      10.098ms         0.16%      20.250ms     180.802us       0.000us         0.00%       7.843ms      70.029us           112  
+                                           aten::expand         0.00%     548.933us         0.01%     690.387us       2.055us       0.000us         0.00%       0.000us       0.000us           336  
+                                       aten::empty_like         0.04%       5.540ms         0.19%      23.797ms       9.473us       0.000us         0.00%       0.000us       0.000us          2512  
+                                 cudaDeviceGetAttribute         0.00%     133.150us         0.00%     133.150us       0.594us       0.000us         0.00%       0.000us       0.000us           224  
+                                   cudaFuncSetAttribute         0.00%     301.848us         0.00%     301.848us       2.695us       0.000us         0.00%       0.000us       0.000us           112  
+                                          aten::reshape         0.06%       7.497ms         0.10%      12.175ms       2.029us       0.000us         0.00%       0.000us       0.000us          6000  
+                                             aten::view         0.06%       7.626ms         0.06%       7.626ms       0.908us       0.000us         0.00%       0.000us       0.000us          8400  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 12.438s
+Self CUDA time total: 13.745s
+
+(EngineCore pid=7274) INFO 11-25 13:54:14 [wrapper.py:98] Profiler stopped successfully.
+(APIServer pid=7227) INFO 11-25 13:54:14 [api_router.py:55] Profiler stopped.
+INFO:     127.0.0.1:42086 - "POST /stop_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33578 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33584 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33588 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33592 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33600 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33608 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33624 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33638 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33642 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33644 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33646 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33648 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33658 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33664 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33674 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33578 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33584 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33588 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33592 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33600 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33608 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33624 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33638 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33642 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33644 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33646 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33648 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33658 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33664 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33674 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33574 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33578 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33584 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33588 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33592 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33608 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33624 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33638 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33642 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33644 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33646 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33648 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33658 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33664 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:54:29 [loggers.py:335] Engine 000: Avg prompt throughput: 799.9 tokens/s, Avg generation throughput: 78.0 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.9%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:33682 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:54:32 [api_router.py:42] Starting profiler...
+USDT:2026-11-25 13:54:32 7274:7274 SyncActivityProfilerHandler.cpp:39] profiler_start
+USDT:2026-11-25 13:54:32 7227:7739 SyncActivityProfilerHandler.cpp:39] profiler_start
+(APIServer pid=7227) INFO 11-25 13:54:32 [api_router.py:47] Profiler started.
+INFO:     127.0.0.1:33694 - "POST /start_profile HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "GET /version HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "GET /v1/models HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33756 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33764 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33778 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33786 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33792 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33802 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33812 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33814 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33820 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33826 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33832 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33836 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33756 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33764 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33778 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33786 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33792 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33802 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33812 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33814 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33820 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33826 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33832 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33836 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33756 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33764 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33778 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33786 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33792 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33802 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33756 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33764 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33756 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33764 - "POST /tokenize HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "GET /metrics HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33710 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33726 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33734 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33742 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33756 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33764 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33778 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33786 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33792 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33802 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33812 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33814 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33820 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33826 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33832 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:33836 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37574 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37580 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37582 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37588 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37590 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37600 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37610 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37616 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37628 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37638 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37636 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37648 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37656 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37662 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37674 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37686 - "POST /v1/chat/completions HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:54:39 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.6 tokens/s, Avg generation throughput: 886.3 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 3.6%, Prefix cache hit rate: 0.0%
+INFO:     127.0.0.1:46740 - "GET /metrics HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:54:43 [api_router.py:53] Stopping profiler...
+USDT:2026-11-25 13:54:43 7227:7739 SyncActivityProfilerHandler.cpp:46] profiler_stop
+USDT:2026-11-25 13:54:43 7274:7274 SyncActivityProfilerHandler.cpp:46] profiler_stop
+
+(APIServer pid=7227) INFO 11-25 13:54:49 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 475.5 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+(APIServer pid=7227) INFO 11-25 13:54:59 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 0.0 tokens/s, Running: 0 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.0%, Prefix cache hit rate: 0.0%
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+                 execute_context_0(0)_generation_16(16)         0.00%       0.000us         0.00%       0.000us       0.000us        6.979s        69.24%        6.979s      11.849ms           589  
+void cutlass::Kernel2<cutlass_80_tensorop_bf16_s1681...         0.00%       0.000us         0.00%       0.000us       0.000us        3.144s        31.19%        3.144s     188.070us         16716  
+                                               aten::mm         0.53%      49.215ms         0.86%      80.039ms      62.579us        2.364s        23.45%        2.364s       1.848ms          1279  
+ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_f2f...         0.00%       0.000us         0.00%       0.000us       0.000us        1.590s        15.78%        1.590s      95.121us         16716  
+void cutlass::Kernel2<cutlass_80_tensorop_bf16_s1681...         0.00%       0.000us         0.00%       0.000us       0.000us        1.308s        12.98%        1.308s       2.124ms           616  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us     919.539ms         9.12%     919.539ms      55.009us         16716  
+ampere_bf16_s16816gemm_bf16_64x64_ldg8_f2f_stages_64...         0.00%       0.000us         0.00%       0.000us       0.000us     890.621ms         8.84%     890.621ms       1.470ms           606  
+ampere_bf16_s16816gemm_bf16_64x64_sliced1x2_ldg8_rel...         0.00%       0.000us         0.00%       0.000us       0.000us     636.288ms         6.31%     636.288ms      38.065us         16716  
+                execute_context_5(2039)_generation_9(9)         0.00%       0.000us         0.00%       0.000us       0.000us     482.628ms         4.79%     482.628ms     241.314ms             2  
+                execute_context_5(2043)_generation_5(5)         0.00%       0.000us         0.00%       0.000us       0.000us     480.574ms         4.77%     480.574ms     240.287ms             2  
+                execute_context_5(2047)_generation_1(1)         0.00%       0.000us         0.00%       0.000us       0.000us     476.359ms         4.73%     476.359ms     238.179ms             2  
+              execute_context_3(1371)_generation_13(13)         0.00%       0.000us         0.00%       0.000us       0.000us     346.409ms         3.44%     346.409ms     173.205ms             2  
+void cutlass::Kernel2<cutlass_80_wmma_tensorop_bf16_...         0.00%       0.000us         0.00%       0.000us       0.000us     316.101ms         3.14%     316.101ms      18.910us         16716  
+ampere_bf16_s1688gemm_bf16_128x128_ldg8_f2f_stages_3...         0.00%       0.000us         0.00%       0.000us       0.000us     210.414ms         2.09%     210.414ms     536.770us           392  
+void cutlass::Kernel2<cutlass_80_tensorop_bf16_s1681...         0.00%       0.000us         0.00%       0.000us       0.000us     175.697ms         1.74%     175.697ms       3.137ms            56  
+                      triton_poi_fused_mul_silu_slice_1         0.00%       0.000us         0.00%       0.000us       0.000us     126.446ms         1.25%     126.446ms       7.440us         16996  
+                                      _topk_topp_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     125.137ms         1.24%     125.137ms     206.157us           607  
+                                            aten::addmm         0.06%       5.827ms         0.10%       9.459ms      42.227us     119.669ms         1.19%     119.669ms     534.236us           224  
+void flash::flash_fwd_splitkv_combine_kernel<Flash_f...         0.00%       0.000us         0.00%       0.000us       0.000us      78.450ms         0.78%      78.450ms       4.709us         16660  
+                                _vllm_fa2_C::varlen_fwd         0.08%       7.066ms         0.19%      17.289ms      61.745us      77.501ms         0.77%      77.501ms     276.789us           280  
+void flash::flash_fwd_splitkv_kernel<Flash_fwd_kerne...         0.00%       0.000us         0.00%       0.000us       0.000us      77.501ms         0.77%      77.501ms     276.789us           280  
+                      triton_poi_fused_mul_silu_slice_1         0.03%       3.103ms         0.07%       6.439ms      28.746us      70.859ms         0.70%      70.859ms     316.336us           224  
+                 execute_context_1(500)_generation_7(7)         0.00%       0.000us         0.00%       0.000us       0.000us      67.306ms         0.67%      67.306ms      67.306ms             1  
+                 execute_context_1(500)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us      66.995ms         0.66%      66.995ms      66.995ms             1  
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us      65.749ms         0.65%      65.749ms       1.967us         33432  
+                  triton_red_fused_fused_add_rms_norm_2         0.00%       0.000us         0.00%       0.000us       0.000us      62.546ms         0.62%      62.546ms       3.680us         16996  
+                                      _penalties_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      57.783ms         0.57%      57.783ms      95.194us           607  
+                  triton_red_fused_fused_add_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us      50.777ms         0.50%      50.777ms       2.988us         16996  
+                                    _temperature_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      38.127ms         0.38%      38.127ms      62.813us           607  
+                                            aten::copy_         1.22%     112.765ms         3.96%     367.199ms      26.746us      37.099ms         0.37%      37.099ms       2.702us         13729  
+void vllm::reshape_and_cache_flash_kernel<__nv_bfloa...         0.00%       0.000us         0.00%       0.000us       0.000us      36.496ms         0.36%      36.496ms       2.147us         16996  
+                 execute_context_0(0)_generation_15(15)         0.00%       0.000us         0.00%       0.000us       0.000us      34.927ms         0.35%      34.927ms      11.642ms             3  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us      32.266ms         0.32%      32.266ms       1.969us         16389  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us      31.640ms         0.31%      31.640ms       1.931us         16389  
+                                  _gumbel_sample_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      30.245ms         0.30%      30.245ms      49.827us           607  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us      29.651ms         0.29%      29.651ms      48.848us           607  
+                 execute_context_0(0)_generation_11(11)         0.00%       0.000us         0.00%       0.000us       0.000us      23.719ms         0.24%      23.719ms      11.859ms             2  
+                  triton_red_fused_fused_add_rms_norm_2         0.05%       4.588ms         0.09%       8.057ms      35.970us      20.036ms         0.20%      20.036ms      89.445us           224  
+                  triton_red_fused_fused_add_rms_norm_0         0.05%       4.806ms         0.09%       8.494ms      37.921us      12.422ms         0.12%      12.422ms      55.456us           224  
+                   execute_context_0(0)_generation_7(7)         0.00%       0.000us         0.00%       0.000us       0.000us      10.805ms         0.11%      10.805ms      10.805ms             1  
+                   execute_context_0(0)_generation_3(3)         0.00%       0.000us         0.00%       0.000us       0.000us      10.478ms         0.10%      10.478ms      10.478ms             1  
+                   execute_context_0(0)_generation_4(4)         0.00%       0.000us         0.00%       0.000us       0.000us      10.237ms         0.10%      10.237ms      10.237ms             1  
+ampere_bf16_s1688gemm_bf16_128x128_ldg8_relu_f2f_sta...         0.00%       0.000us         0.00%       0.000us       0.000us       8.487ms         0.08%       8.487ms     151.553us            56  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.03%       3.202ms         0.07%       6.204ms      28.721us       8.038ms         0.08%       8.038ms      37.211us           216  
+                                            aten::index         0.71%      66.157ms         2.71%     250.906ms      82.671us       7.183ms         0.07%       7.183ms       2.367us          3035  
+                       Memcpy HtoD (Pageable -> Device)         0.00%       0.000us         0.00%       0.000us       0.000us       6.233ms         0.06%       6.233ms       0.523us         11908  
+                  _C_cache_ops::reshape_and_cache_flash         0.05%       4.880ms         0.11%      10.134ms      36.191us       4.852ms         0.05%       4.852ms      17.330us           280  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       4.197ms         0.04%       4.197ms       2.305us          1821  
+                                           aten::argmax         0.17%      15.883ms         0.29%      26.861ms      44.252us       3.147ms         0.03%       3.147ms       5.185us           607  
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       3.147ms         0.03%       3.147ms       5.185us           607  
+void gemv2T_kernel_val<int, int, __nv_bfloat16, __nv...         0.00%       0.000us         0.00%       0.000us       0.000us       1.905ms         0.02%       1.905ms       1.905ms             1  
+                                           _bias_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.756ms         0.02%       1.756ms       2.893us           607  
+                                            aten::fill_         0.24%      22.357ms         0.65%      59.986ms      19.765us       1.708ms         0.02%       1.708ms       0.563us          3035  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.675ms         0.02%       1.675ms       2.760us           607  
+         triton_red_fused__to_copy_embedding_rms_norm_0         0.00%       0.000us         0.00%       0.000us       0.000us       1.624ms         0.02%       1.624ms       2.676us           607  
+                          _compute_slot_mappings_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.604ms         0.02%       1.604ms       2.642us           607  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.04%       3.796ms         0.08%       7.108ms      32.909us       1.490ms         0.01%       1.490ms       6.897us           216  
+                                    _post_update_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.406ms         0.01%       1.406ms       2.316us           607  
+void at::native::vectorized_gather_kernel<16, long>(...         0.00%       0.000us         0.00%       0.000us       0.000us       1.308ms         0.01%       1.308ms       2.158us           606  
+                         Memcpy DtoH (Device -> Pinned)         0.00%       0.000us         0.00%       0.000us       0.000us       1.215ms         0.01%       1.215ms       1.001us          1214  
+                                           aten::gather         0.13%      12.341ms         0.25%      23.253ms      38.308us       1.214ms         0.01%       1.214ms       2.000us           607  
+void at::native::_scatter_gather_elementwise_kernel<...         0.00%       0.000us         0.00%       0.000us       0.000us       1.214ms         0.01%       1.214ms       2.000us           607  
+                            _gather_block_tables_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.178ms         0.01%       1.178ms       1.940us           607  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us       1.144ms         0.01%       1.144ms       1.884us           607  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%       0.000us         0.00%       0.000us       0.000us       1.144ms         0.01%       1.144ms       1.884us           607  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.106ms         0.01%       1.106ms       0.911us          1214  
+                   _get_num_sampled_and_rejected_kernel         0.00%       0.000us         0.00%       0.000us       0.000us       1.009ms         0.01%       1.009ms       1.662us           607  
+               _combine_sampled_and_draft_tokens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     854.177us         0.01%     854.177us       1.407us           607  
+                           _prepare_pos_seq_lens_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     733.276us         0.01%     733.276us       1.208us           607  
+                   execute_context_0(0)_generation_0(0)         0.00%       0.000us         0.00%       0.000us       0.000us     705.598us         0.01%     705.598us     352.799us             2  
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us     594.824us         0.01%     594.824us       0.978us           608  
+                                          memcpy32_post         0.00%       0.000us         0.00%       0.000us       0.000us     567.357us         0.01%     567.357us       0.950us           597  
+                                           aten::arange         0.13%      12.402ms         0.61%      56.283ms      46.362us     548.254us         0.01%       1.097ms       0.903us          1214  
+void (anonymous namespace)::elementwise_kernel_with_...         0.00%       0.000us         0.00%       0.000us       0.000us     548.254us         0.01%     548.254us       0.903us           607  
+         triton_red_fused__to_copy_embedding_rms_norm_0         0.00%     314.785us         0.01%     518.948us      64.869us     389.600us         0.00%     389.600us      48.700us             8  
+                                    _apply_write_kernel         0.00%       0.000us         0.00%       0.000us       0.000us     307.649us         0.00%     307.649us       1.338us           230  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%     141.964us         0.00%     260.092us      32.512us     299.262us         0.00%     299.262us      37.408us             8  
+                                        Memset (Device)         0.00%       0.000us         0.00%       0.000us       0.000us     269.731us         0.00%     269.731us       0.507us           532  
+void flash::flash_fwd_splitkv_combine_kernel<Flash_f...         0.00%       0.000us         0.00%       0.000us       0.000us     252.418us         0.00%     252.418us       4.507us            56  
+                                      aten::index_fill_         0.00%     318.814us         0.01%     677.916us      33.896us      94.688us         0.00%      94.688us       4.734us            20  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us      94.688us         0.00%      94.688us       4.734us            20  
+                                       Memset (Unknown)         0.00%       0.000us         0.00%       0.000us       0.000us      74.468us         0.00%      74.468us       0.887us            84  
+triton_poi_fused_add_cat_index_select_mul_split_spli...         0.00%     185.419us         0.00%     329.639us      41.205us      55.137us         0.00%      55.137us       6.892us             8  
+                                       _bincount_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      41.920us         0.00%      41.920us       4.192us            10  
+                         _prepare_prefill_inputs_kernel         0.00%       0.000us         0.00%       0.000us       0.000us      16.353us         0.00%      16.353us       1.635us            10  
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us       6.815us         0.00%       6.815us       0.852us             8  
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       3.712us         0.00%       3.712us       3.712us             1  
+                 execute_context_1(500)_generation_0(0)         0.05%       4.857ms         0.20%      18.289ms      18.289ms       0.000us         0.00%       2.174ms       2.174ms             1  
+                                            aten::slice         0.92%      85.663ms         1.22%     113.496ms       3.583us       0.000us         0.00%       0.000us       0.000us         31677  
+                                       aten::as_strided         0.42%      39.086ms         0.42%      39.086ms       0.997us       0.000us         0.00%       0.000us       0.000us         39187  
+                                Activity Buffer Request         0.03%       2.884ms         0.03%       2.884ms     180.232us       0.000us         0.00%       0.000us       0.000us            16  
+                                  cudaStreamIsCapturing         0.13%      11.804ms         0.13%      11.804ms       0.731us       0.000us         0.00%       0.000us       0.000us         16157  
+                                        cudaMemcpyAsync         2.51%     232.787ms         2.51%     232.787ms      17.740us       0.000us         0.00%       0.000us       0.000us         13122  
+                                            aten::empty         0.36%      33.306ms         0.36%      33.306ms       6.250us       0.000us         0.00%       0.000us       0.000us          5329  
+                                               aten::to         0.07%       6.171ms         1.07%      98.819ms      18.485us       0.000us         0.00%       1.824ms       0.341us          5346  
+                                       aten::lift_fresh         0.01%       1.204ms         0.01%       1.204ms       0.368us       0.000us         0.00%       0.000us       0.000us          3275  
+                                          aten::detach_         0.00%     216.316us         0.00%     216.316us       0.901us       0.000us         0.00%       0.000us       0.000us           240  
+                                         aten::_to_copy         0.12%      11.430ms         1.00%      92.648ms      44.953us       0.000us         0.00%       1.824ms       0.885us          2061  
+                                    aten::empty_strided         0.31%      28.541ms         0.34%      31.969ms       8.993us       0.000us         0.00%       0.000us       0.000us          3555  
+                                       cuLaunchKernelEx         1.73%     160.645ms         1.73%     160.801ms      23.214us       0.000us         0.00%       0.000us       0.000us          6927  
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  
+Self CPU time total: 9.275s
+Self CUDA time total: 10.079s
+(APIServer pid=7227) INFO 11-25 13:55:19 [api_router.py:55] Profiler stopped.
+INFO:     127.0.0.1:46750 - "POST /stop_profile HTTP/1.1" 200 OK
+(APIServer pid=7227) INFO 11-25 13:55:28 [launcher.py:256] [shutdown] API server: shutdown triggered
+(APIServer pid=7227) INFO 11-25 13:55:28 [launcher.py:272] [shutdown] API server: stopping engine client mode=abort timeout=0s
+(APIServer pid=7227) INFO 11-25 13:55:28 [core_client.py:792] [shutdown] MPClient: start timeout=0s
+(APIServer pid=7227) INFO 11-25 13:55:28 [core_client.py:794] [shutdown] MPClient: stopping engine manager
+(APIServer pid=7227) INFO 11-25 13:55:28 [utils.py:628] [shutdown] Process manager: send sigterm to process EngineCore
+(APIServer pid=7227) WARNING 11-25 13:55:28 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1
+(APIServer pid=7227) WARNING 11-25 13:55:28 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 7274
+
+(EngineCore pid=7274) INFO 11-25 13:55:28 [core.py:1525] [shutdown] EngineCore: trigger received signal=SIGTERM
+(EngineCore pid=7274) INFO 11-25 13:55:28 [core.py:1712] [shutdown] EngineCore: start mode=abort timeout=0s
+(EngineCore pid=7274) INFO 11-25 13:55:28 [core.py:1743] [shutdown] EngineCore: request processing complete; starting resource teardown
+(EngineCore pid=7274) INFO 11-25 13:55:28 [core.py:1573] [shutdown] EngineCore: exiting busy loop
+(EngineCore pid=7274) INFO 11-25 13:55:28 [wrapper.py:194] Shutting down profiler
+(APIServer pid=7227) INFO 11-25 13:55:28 [core_client.py:796] [shutdown] MPClient: engine manager stopped
+(APIServer pid=7227) INFO 11-25 13:55:28 [core_client.py:797] [shutdown] MPClient: cleaning up background resources
+(APIServer pid=7227) INFO 11-25 13:55:28 [core_client.py:799] [shutdown] MPClient: complete
+(APIServer pid=7227) INFO 11-25 13:55:28 [launcher.py:281] [shutdown] API server: engine client stopped
+(APIServer pid=7227) INFO 11-25 13:55:28 [launcher.py:284] [shutdown] API server: signalling HTTP server shutdown
+(APIServer pid=7227) INFO 11-25 13:55:28 [launcher.py:306] [shutdown] API server: shutting down FastAPI HTTP server
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown
+  warnings.warn('resource_tracker: There appear to be %d '

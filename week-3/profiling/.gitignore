@@ -1,0 +1,3 @@
+# Large profiler outputs: rebuilt by profile.sh / summarize.py
+*.sqlite
+*.pt.trace.json.gz
