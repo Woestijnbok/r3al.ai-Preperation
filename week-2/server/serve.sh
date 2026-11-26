@@ -5,8 +5,12 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-MODEL="Qwen/Qwen2.5-1.5B-Instruct"
-REVISION="989aa7980e4cf806f80c7fef2b1adb7bc71aa306"   # pinned HF snapshot
+# Model and pinned HF snapshot. Defaults = the week-2 baseline (BF16 Qwen2.5-1.5B).
+# Week 4's profile runner can override them through environment variables,
+# e.g. MODEL=Qwen/Qwen2.5-1.5B-Instruct-AWQ REVISION=<commit> for the AWQ test.
+# Without those variables this script starts exactly the same server as before.
+MODEL="${MODEL:-Qwen/Qwen2.5-1.5B-Instruct}"
+REVISION="${REVISION:-989aa7980e4cf806f80c7fef2b1adb7bc71aa306}"   # pinned HF snapshot
 
 # No CUDA toolkit (nvcc) in WSL: FlashInfer sampler JIT-compiles and fails, so use the PyTorch sampler.
 export VLLM_USE_FLASHINFER_SAMPLER=0

@@ -53,6 +53,8 @@ HOW TO RUN (server must be running: week-2/server/serve.sh)
 -----------------------------------------------------------
     uv run python week-2/sweep.py                       # both workloads
     uv run python week-2/sweep.py --workloads chat      # only chat
+    uv run python week-2/sweep.py --out-dir some/folder # write <sweep_id>/ there
+                                                        # (used by week-4's profile runner)
 """
 
 import argparse
@@ -70,6 +72,18 @@ import httpx
 import metrics
 
 HERE = Path(__file__).resolve().parent
+REPO = HERE.parent
+
+
+def rel_path(path: Path) -> str:
+    """Path as text, relative to week-2/ when it lives there (same as before),
+    otherwise relative to the repo root (e.g. week-4/results/...)."""
+    for base in (HERE, REPO):
+        try:
+            return str(path.relative_to(base))
+        except ValueError:
+            pass
+    return str(path)
 
 # ============================================================================
 # FROZEN SWEEP PLAN (copied into sweep.json)
@@ -131,7 +145,7 @@ def run_level(workload: str, concurrency: int, repeat: int, runs_dir: Path, requ
         "concurrency": concurrency,
         "repeat": repeat,
         "elapsed_s": round(elapsed, 1),
-        "run_dir": str(run_dir.relative_to(HERE)) if run_dir else None,
+        "run_dir": rel_path(run_dir) if run_dir else None,
         "pass": False,
         "failed_checks": [],
     }
@@ -246,6 +260,8 @@ def main() -> None:
                    help="time budget: no NEW run starts after this (a running one finishes)")
     p.add_argument("--request-timeout", type=float, default=60.0,
                    help="seconds before a request counts as failed (> the 28 s long-doc completion target)")
+    p.add_argument("--out-dir", default=str(HERE / "sweeps"),
+                   help="folder in which the <sweep_id>/ folder is created (default: week-2/sweeps)")
     args = p.parse_args()
 
     # Is the server up? Fail fast instead of producing 30 crashed runs.
@@ -256,7 +272,7 @@ def main() -> None:
 
     started = datetime.datetime.now().astimezone()
     sweep_id = f"{started:%Y%m%d-%H%M%S}_sweep"
-    sweep_dir = HERE / "sweeps" / sweep_id
+    sweep_dir = Path(args.out_dir).resolve() / sweep_id
     runs_dir = sweep_dir / "runs"
     runs_dir.mkdir(parents=True)
 

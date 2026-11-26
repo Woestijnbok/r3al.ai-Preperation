@@ -1,18 +1,12 @@
 ## Week 4: Engine tuning, quantization and the brief
 
 ### Plan
-
-* Read primer chapter 4
-* Make a profile runner that starts the server with a profile's flags, runs the sweep and stops the server again
-* Re-measure baseline A today with the unchanged config
-* Tune scheduler and memory levers one at a time: max-num-batched-tokens, max-num-seqs, prefix caching, KV cache size
-* Compare BF16 vs AWQ (and FP8 if it runs) and check quality with a mini eval + paired bootstrap
-* Try speculative decoding (n-gram depth 2/4/8 and off, optionally a 0.5B draft model) at low and high concurrency
-* Compare CUDA graphs vs eager and do a small torch.fx rewrite with my Triton RMSNorm kernel
-* Combine the winners into baseline B / profile v1 with an ablation table
-* Read references [1]-[3] and write a one-page "my understanding of the brief + questions" document
+- Read Chapter 4 of the primer.
 
 ### What I learned
+- Quantinazing the weight whil most likely only speed up decode since we are memory bound here and thus smaller numeric values help. During preffil which is compute bound we can this can change the tensor and or kernel usage to it could very well be slower or faster, it could also implicitly cast the numeric values so than it would even be slower.
+- The lower precision we go for the KV-Cache the bigger the impact will be on long chats/large prompts regarding quality.
+- Speculative decoding increases arithmic intensity and pushes the decode closer to the ridge point. Especially when the small model's guesses are almost never accepted by the big, most of the compute is never actually being used. Having the small model also decreases the VRAM since it loads its own weights and kv cache and more. Basically it doesn't guarentee incrase of CMax, best to measure at higher user count/load.
 
 ### Open Questions
 
