@@ -117,16 +117,18 @@ def unpaired_bootstrap(reference: np.ndarray, candidate: np.ndarray, rng: np.ran
 
 
 def verdict(lo: float, hi: float) -> str:
-    """The brief's rule: only the LOWER bound matters.
-    lower >= -1      -> pass: we're 95% sure it's at most 1 point worse
-    lower <  -1      -> fail. If the interval is also wide, the real
-                        reason is 'inconclusive' (not enough tasks),
-                        and inconclusive does not pass either."""
+    """The brief's rule: only the LOWER bound decides a pass.
+    lower >= -1           -> PASS: we're 95% sure it's at most 1 point worse
+    upper <  -1           -> FAIL: the whole interval is below -1, so it IS worse
+    lower < -1 <= upper   -> FAIL (inconclusive): -1 lies inside the interval;
+                             we can't tell, and inconclusive does not pass.
+    (Fixed in week 4: this used to call every interval wider than 2 points
+    "inconclusive", even one lying entirely below -1, which is a clear fail.)"""
     if lo >= MARGIN:
         return "PASS"
-    if hi - lo > 2.0:  # wide interval: we simply don't know enough
-        return "FAIL (inconclusive: interval too wide)"
-    return "FAIL (could be more than 1 point worse)"
+    if hi < MARGIN:
+        return "FAIL (worse: whole interval below -1)"
+    return "FAIL (inconclusive: -1 is inside the interval)"
 
 
 def show(label: str, mean: float, lo: float, hi: float) -> None:

@@ -76,6 +76,8 @@ def load_run(run_json: Path) -> dict | None:
     Runs that never produced a sweep (startup failed, Ctrl+C) still get a row,
     so a failed profile is visible instead of silently missing."""
     run = json.loads(run_json.read_text())
+    if run.get("mode") == "eval":
+        return None   # quality-only run (task 5): no speed numbers, see quant/quality_compare.py
     row = {
         "folder": run_json.parent.name,
         "profile": run.get("profile_name", "?"),

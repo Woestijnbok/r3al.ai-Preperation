@@ -1,0 +1,29 @@
+# Task 5, profile 1 of 2: 4-bit AWQ weights.
+#
+# A DIFFERENT set of weight files: Qwen quantized the model offline with AWQ
+# (activation-aware weight quantization: it looked at real activations on
+# calibration data to decide which weights matter most and scaled them so
+# rounding hurts them least). Weights are 4-bit integers in groups of 128,
+# each group with its own scale; activations stay 16-bit (W4A16).
+# On Ampere vLLM should pick the "awq_marlin" kernel: check server.log.
+#
+# Only the weights change; every serve.sh flag (KV cache 6.06 GiB, dtype,
+# max-model-len, seed...) stays as in baseline A. Note: --dtype bfloat16 from
+# serve.sh still applies to the activations; if vLLM refuses AWQ with bf16,
+# that is a finding too (the error will be in server.log / run.json).
+name: awq
+description: Qwen/Qwen2.5-1.5B-Instruct-AWQ (4-bit weights, group size 128) instead of BF16; flags as baseline A.
+hypothesis: >
+  Decode faster but far less than 4x: ITL at chat c=1 drops from ~11.4 ms to
+  ~8-9 ms (part of each step is overhead that quantization doesn't touch).
+  Prefill not faster (weights are dequantized to 16-bit before the math), so
+  long c=1 TTFT stays ~0.85 s and long Cmax stays 1. Peak VRAM ~2 GiB lower.
+  Quality: 1-3 points lower on GSM8K; the paired CI will most likely be
+  too wide to prove "at most 1 point worse" -> inconclusive = fail.
+model: Qwen/Qwen2.5-1.5B-Instruct-AWQ
+revision: 3ecffa0ceb27851800f45519bab9c457a04405e1
+extra_flags: []
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

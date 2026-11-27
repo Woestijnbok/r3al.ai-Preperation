@@ -1,0 +1,237 @@
+{
+  "profile_name": "fp8",
+  "profile_file": "week-4/profiles/fp8.yaml",
+  "profile_sha256": "c3ac63d4e70d99496688c927b95f9d49d02dfb15b5a667f6ca50ae37311f43e0",
+  "profile": {
+    "name": "fp8",
+    "description": "--quantization fp8 (on-the-fly FP8 weights from the BF16 checkpoint); flags as baseline A.",
+    "hypothesis": "Weights take half the bytes of BF16, so decode gets faster, but less than AWQ (8-bit vs 4-bit): ITL at chat c=1 ~9-10 ms. Prefill not faster (weight-only on Ampere), long Cmax stays 1. Peak VRAM ~1.5 GiB lower. Quality: within ~1 point of BF16 (FP8 keeps much more precision than 4-bit), but the CI will likely still be too wide to prove it.\n",
+    "extra_flags": [
+      "--quantization",
+      "fp8"
+    ],
+    "sweep": {
+      "workloads": "chat,long",
+      "max_minutes": 10,
+      "request_timeout": 60
+    },
+    "env": {}
+  },
+  "started_at": "2026-11-27T14:20:08.007663+01:00",
+  "mode": "both",
+  "launch": {
+    "command": [
+      "bash",
+      "/home/artuur/r3al.ai-Preperation/week-2/server/serve.sh",
+      "--quantization",
+      "fp8"
+    ],
+    "env_overrides": {},
+    "as_text": "bash /home/artuur/r3al.ai-Preperation/week-2/server/serve.sh --quantization fp8",
+    "serve_script_sha256": "8a5ff68158db8dbaf97aea85cd68a937779315f3d88c4cfecaa106aedc25a919",
+    "server_lockfile_sha256": "6f382d4e097dd32e0018ffd977798c2f1cdc5690d587ab508f3621829703ee2a"
+  },
+  "runner_sha256": "4a433e3f1a9f85de8625964ef963217e29a8c37137189fd855ec6e7fb1ccf777",
+  "sweep_sha256": "ca89e5ec5f24975ff5145bfed9fd32215a5378684b34f52b74b46391cdd22bdd",
+  "git": {
+    "commit": "8b632478b7511f84b4c1b762ae489f5278c6c571",
+    "dirty": true
+  },
+  "gpu_before_start": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "1075",
+    "memory.free": "11041",
+    "clocks.sm": "1935",
+    "clocks.mem": "7501",
+    "power.limit": "170.00",
+    "temperature.gpu": "55.30",
+    "utilization.gpu": "1"
+  },
+  "status": "done",
+  "startup_s": 75.4,
+  "server_version": {
+    "version": "0.33.0"
+  },
+  "server_models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen2.5-1.5b",
+        "object": "model",
+        "created": 1795785683,
+        "owned_by": "vllm",
+        "root": "Qwen/Qwen2.5-1.5B-Instruct",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-babb0de8cbe0ced2",
+            "object": "model_permission",
+            "created": 1795785683,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "gpu_after_ready": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "9960",
+    "memory.free": "2156",
+    "clocks.sm": "210",
+    "clocks.mem": "810",
+    "power.limit": "170.00",
+    "temperature.gpu": "41.00",
+    "utilization.gpu": "0"
+  },
+  "sweep_exit_code": 0,
+  "eval_exit_code": 0,
+  "server_stopped_with": "SIGINT",
+  "peak_vram_used_mib_during_sweep": 10252,
+  "vram_samples": 207,
+  "gpu_after_stop": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "1108",
+    "memory.free": "11008",
+    "clocks.sm": "1935",
+    "clocks.mem": "7501",
+    "power.limit": "170.00",
+    "temperature.gpu": "56.50",
+    "utilization.gpu": "3"
+  },
+  "sweep_json": "week-4/results/20261127-142008_fp8/sweep/20261127-142123_sweep/sweep.json",
+  "cmax": {
+    "chat": {
+      "cmax": 16,
+      "repeats_at_cmax": 3,
+      "highest_tested": 64,
+      "limiting": {
+        "at_concurrency": 32,
+        "failed_checks": [
+          "compliant_share>=95%",
+          "ttft_p95<=1s"
+        ]
+      },
+      "note": null
+    },
+    "long": {
+      "cmax": 1,
+      "repeats_at_cmax": 3,
+      "highest_tested": 2,
+      "limiting": {
+        "at_concurrency": 2,
+        "failed_checks": [
+          "compliant_share>=95%",
+          "ttft_p95<=1s"
+        ]
+      },
+      "note": null
+    }
+  },
+  "sweep_total_elapsed_s": 213.4,
+  "eval": {
+    "summary_json": "week-4/results/20261127-142008_fp8/eval/20261127-142457_gsm8k_n1319/summary.json",
+    "results_jsonl": "week-4/results/20261127-142008_fp8/eval/20261127-142457_gsm8k_n1319/results.jsonl",
+    "accuracy_pct": 73.39,
+    "n": 1319,
+    "failed_requests": 0,
+    "truncated_at_max_tokens": 40
+  },
+  "server_log_highlights": [
+    "warning: `VIRTUAL_ENV=/home/artuur/r3al.ai-Preperation/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "(APIServer pid=25736) INFO 11-27 14:20:17 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen2.5-1.5B-Instruct', 'host': '127.0.0.1', 'model': 'Qwen/Qwen2.5-1.5B-Instruct', 'dtype': 'bfloat16', 'revision': '989aa7980e4cf806f80c7fef2b1adb7bc71aa306', 'max_model_len': 8192, 'quantization': 'fp8', 'served_model_name': ['qwen2.5-1.5b'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.8",
+    "(APIServer pid=25736) WARNING 11-27 14:20:20 [weight_utils.py:357] --quantization fp8 is deprecated for online quantization; use --quantization fp8_per_tensor instead.",
+    "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+    "(EngineCore pid=25801) INFO 11-27 14:20:31 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, tokenizer_revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, trust_remote_code=False, dtype",
+    "(EngineCore pid=25801) INFO 11-27 14:20:32 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_8b6e3d60de434a7cb644669554d6be44 backend=nccl",
+    "(EngineCore pid=25801) WARNING 11-27 14:20:33 [buffer_utils.py:50] Pinned memory is not available on this platform; falling back to device memory for UVA buffers.",
+    "(EngineCore pid=25801) INFO 11-27 14:20:33 [__init__.py:817] Selected MarlinFP8ScaledMMLinearKernel for Fp8PerTensorOnlineLinearMethod",
+    "(EngineCore pid=25801) INFO 11-27 14:20:34 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=25801) WARNING 11-27 14:20:35 [marlin_utils_fp8.py:108] Your GPU does not have native support for FP8 computation but FP8 quantization is being used. Weight-only FP8 compression will be used leveraging the Marlin kernel. This may degrade performance for compute-heavy workloads.",
+    "(EngineCore pid=25801) WARNING 11-27 14:20:35 [layerwise.py:208] Allocating 0.0 MB of device memory to buffers to load ['QKVParallelLinear', 'QKVParallelLinear'] layers. This extra memory usage can be avoided by ordering weights by their parent layer when reloading.",
+    "(EngineCore pid=25801) INFO 11-27 14:20:38 [base_loader.py:164] Online quantization as part of model loading took 0.29 seconds",
+    "(EngineCore pid=25801) INFO 11-27 14:20:38 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=25801) INFO 11-27 14:20:41 [monitor.py:40] [backbone] Starting torch.compile",
+    "(EngineCore pid=25801) INFO 11-27 14:20:46 [backends.py:1125] [backbone] Using cache directory: /home/artuur/.cache/vllm/torch_compile_cache/f53d6d4ba3/rank_0_0/backbone for vLLM's torch.compile",
+    "(EngineCore pid=25801) INFO 11-27 14:20:46 [backends.py:1187] [backbone] Dynamo bytecode transform time: 5.93 s",
+    "(EngineCore pid=25801) INFO 11-27 14:20:52 [backends.py:417] [backbone] Compiling a graph for compile range (1, 2048) takes 5.17 s",
+    "(EngineCore pid=25801) INFO 11-27 14:20:56 [backends.py:948] collected artifacts: 29 entries, 3 artifacts, 3906701 bytes total",
+    "(EngineCore pid=25801) INFO 11-27 14:20:56 [decorators.py:752] [backbone] saved AOT compiled function to /home/artuur/.cache/vllm/torch_compile_cache/torch_aot_compile/44460e86b476ba4758d2a47108f40dacf46406379d3846040d92ee5cee67f0d6/rank_0_0/model",
+    "(EngineCore pid=25801) INFO 11-27 14:20:56 [monitor.py:62] [backbone] torch.compile took 15.33 s in total",
+    "(EngineCore pid=25801) INFO 11-27 14:21:02 [gpu_worker.py:676] Initial free memory 10.93 GiB, reserved 6.06 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial f",
+    "(EngineCore pid=25801) INFO 11-27 14:21:02 [kv_cache_utils.py:1147] GPU KV cache size: 227,024 tokens, Maximum concurrency for 8,192 tokens per request: 27.71x",
+    "Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]",
+    "Capturing CUDA graphs (PIECEWISE):   2%|\u258f         | 1/51 [00:00<00:26,  1.91it/s]",
+    "Capturing CUDA graphs (PIECEWISE):   4%|\u258d         | 2/51 [00:00<00:14,  3.36it/s]",
+    "Capturing CUDA graphs (PIECEWISE):   6%|\u258c         | 3/51 [00:00<00:10,  4.49it/s]",
+    "Capturing CUDA graphs (PIECEWISE):   8%|\u258a         | 4/51 [00:00<00:08,  5.32it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  10%|\u2589         | 5/51 [00:01<00:07,  5.99it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  12%|\u2588\u258f        | 6/51 [00:01<00:06,  6.48it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  14%|\u2588\u258e        | 7/51 [00:01<00:06,  6.80it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 8/51 [00:01<00:06,  7.09it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  18%|\u2588\u258a        | 9/51 [00:01<00:05,  7.33it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  20%|\u2588\u2589        | 10/51 [00:01<00:05,  7.46it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  22%|\u2588\u2588\u258f       | 11/51 [00:01<00:05,  7.66it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  24%|\u2588\u2588\u258e       | 12/51 [00:01<00:05,  7.75it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  25%|\u2588\u2588\u258c       | 13/51 [00:02<00:04,  7.96it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  27%|\u2588\u2588\u258b       | 14/51 [00:02<00:04,  8.08it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  29%|\u2588\u2588\u2589       | 15/51 [00:02<00:04,  8.24it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  31%|\u2588\u2588\u2588\u258f      | 16/51 [00:02<00:04,  8.38it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  35%|\u2588\u2588\u2588\u258c      | 18/51 [00:02<00:03,  9.53it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  39%|\u2588\u2588\u2588\u2589      | 20/51 [00:02<00:03, 10.19it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  43%|\u2588\u2588\u2588\u2588\u258e     | 22/51 [00:02<00:02, 10.83it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  47%|\u2588\u2588\u2588\u2588\u258b     | 24/51 [00:03<00:02, 10.91it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  51%|\u2588\u2588\u2588\u2588\u2588     | 26/51 [00:03<00:02, 11.38it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  55%|\u2588\u2588\u2588\u2588\u2588\u258d    | 28/51 [00:03<00:01, 11.74it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  59%|\u2588\u2588\u2588\u2588\u2588\u2589    | 30/51 [00:03<00:01, 12.09it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 32/51 [00:03<00:01, 12.40it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 34/51 [00:03<00:01, 12.57it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588   | 36/51 [00:04<00:01, 12.49it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  75%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 38/51 [00:04<00:01, 12.30it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  78%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a  | 40/51 [00:04<00:00, 12.49it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 42/51 [00:04<00:00, 12.66it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 44/51 [00:04<00:00, 12.80it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 46/51 [00:04<00:00, 12.75it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 48/51 [00:04<00:00, 12.86it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 50/51 [00:05<00:00, 12.95it/s]",
+    "Capturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 51/51 [00:05<00:00,  9.76it/s]",
+    "Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]",
+    "Capturing CUDA graphs (FULL):   6%|\u258c         | 2/35 [00:00<00:02, 12.48it/s]",
+    "Capturing CUDA graphs (FULL):  11%|\u2588\u258f        | 4/35 [00:00<00:02, 12.96it/s]",
+    "Capturing CUDA graphs (FULL):  17%|\u2588\u258b        | 6/35 [00:00<00:02, 13.18it/s]",
+    "Capturing CUDA graphs (FULL):  23%|\u2588\u2588\u258e       | 8/35 [00:00<00:01, 14.23it/s]",
+    "Capturing CUDA graphs (FULL):  29%|\u2588\u2588\u258a       | 10/35 [00:00<00:01, 14.97it/s]",
+    "Capturing CUDA graphs (FULL):  34%|\u2588\u2588\u2588\u258d      | 12/35 [00:00<00:01, 15.81it/s]",
+    "Capturing CUDA graphs (FULL):  40%|\u2588\u2588\u2588\u2588      | 14/35 [00:00<00:01, 16.31it/s]",
+    "Capturing CUDA graphs (FULL):  46%|\u2588\u2588\u2588\u2588\u258c     | 16/35 [00:01<00:01, 16.34it/s]",
+    "Capturing CUDA graphs (FULL):  51%|\u2588\u2588\u2588\u2588\u2588\u258f    | 18/35 [00:01<00:01, 16.79it/s]",
+    "Capturing CUDA graphs (FULL):  57%|\u2588\u2588\u2588\u2588\u2588\u258b    | 20/35 [00:01<00:00, 17.09it/s]",
+    "Capturing CUDA graphs (FULL):  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 22/35 [00:01<00:00, 17.32it/s]",
+    "Capturing CUDA graphs (FULL):  69%|\u2588\u2588\u2588\u2588\u2588\u2588\u258a   | 24/35 [00:01<00:00, 17.61it/s]",
+    "Capturing CUDA graphs (FULL):  74%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 26/35 [00:01<00:00, 17.69it/s]",
+    "Capturing CUDA graphs (FULL):  80%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588  | 28/35 [00:01<00:00, 18.04it/s]",
+    "Capturing CUDA graphs (FULL):  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258c | 30/35 [00:01<00:00, 17.86it/s]",
+    "Capturing CUDA graphs (FULL):  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 32/35 [00:01<00:00, 17.66it/s]",
+    "Capturing CUDA graphs (FULL):  97%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b| 34/35 [00:02<00:00, 18.07it/s]",
+    "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 35/35 [00:02<00:00, 16.57it/s]",
+    "(EngineCore pid=25801) INFO 11-27 14:21:20 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.",
+    "(EngineCore pid=25801) INFO 11-27 14:21:21 [core.py:405] init engine (profile, create kv cache, warmup model) took 42.05 s (compilation: 15.33 s)",
+    "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+    "(APIServer pid=25736) INFO 11-27 14:21:32 [loggers.py:335] Engine 000: Avg prompt throughput: 218.6 tokens/s, Avg generation throughput: 115.7 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.6%, Prefix cache hit rate: 0.0%"
+  ],
+  "finished_at": "2026-11-27T14:27:21.064258+01:00"
+}

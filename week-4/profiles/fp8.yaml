@@ -1,0 +1,22 @@
+# Task 5, profile 2 of 2: FP8 weights, quantized by vLLM at load time.
+#
+# The SAME BF16 weight files as baseline A; with --quantization fp8 vLLM
+# rounds every linear layer's weights to 8-bit floating point while loading,
+# with a scale per channel or tensor and NO calibration data. Your RTX 3060
+# (Ampere, sm_86) has no FP8 tensor cores, so vLLM cannot do FP8 math here:
+# it should fall back to WEIGHT-ONLY FP8 through a Marlin kernel (FP8 weights
+# in VRAM, dequantized to 16-bit before the matmul). Check server.log for
+# the kernel it really uses; that line is part of the result.
+name: fp8
+description: --quantization fp8 (on-the-fly FP8 weights from the BF16 checkpoint); flags as baseline A.
+hypothesis: >
+  Weights take half the bytes of BF16, so decode gets faster, but less than
+  AWQ (8-bit vs 4-bit): ITL at chat c=1 ~9-10 ms. Prefill not faster
+  (weight-only on Ampere), long Cmax stays 1. Peak VRAM ~1.5 GiB lower.
+  Quality: within ~1 point of BF16 (FP8 keeps much more precision than
+  4-bit), but the CI will likely still be too wide to prove it.
+extra_flags: ["--quantization", "fp8"]
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

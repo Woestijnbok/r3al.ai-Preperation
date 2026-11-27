@@ -1,0 +1,30 @@
+# Baseline A: the unchanged week-2 server (week-2/server/serve.sh as it is).
+#
+# Every other week-4 profile is compared against THIS run, measured on the
+# same day under the same conditions (same Windows apps open, same drivers),
+# not against the week-2 sweep from 23 Nov.
+#
+# Profile keys (checked by week-4/runner/run_profile.py; unknown keys stop the run):
+#   name         short id, becomes part of the results folder name
+#   description  what this profile changes compared to baseline A
+#   hypothesis   your prediction, written BEFORE running
+#   model        optional HF model id (default: the one in serve.sh)
+#   revision     pinned HF commit, required together with "model"
+#   extra_flags  extra `vllm serve` flags as a list, e.g. ["--max-num-seqs", "32"]
+#   env          optional extra environment variables for the server
+#   sweep        workloads / max_minutes / request_timeout for week-2/sweep.py
+
+name: baseline_a
+description: >
+  Unchanged week-2 configuration: Qwen2.5-1.5B-Instruct BF16 at the pinned
+  revision, KV cache fixed at 6.06 GiB, vLLM 0.33.0 defaults for everything
+  else (see serve.sh).
+hypothesis: >
+  Same result as the week-2 sweep within noise: chat Cmax 16 (first failure
+  at c=32 on TTFT/compliant share), long Cmax 1 (TTFT about 0.87 s at c=1,
+  fails at c=2 on TTFT).
+extra_flags: []
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

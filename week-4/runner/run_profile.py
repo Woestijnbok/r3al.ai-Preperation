@@ -36,6 +36,8 @@ WHAT ONE RUN DOES (step numbers match the code below)
      (load weights + compile + CUDA-graph capture; task 6 needs this number)
   5. run week-2/sweep.py against it (output shown live AND saved to sweep.log),
      while a background thread samples nvidia-smi once per second for PEAK VRAM
+     -- and/or, with --mode eval / both, the GSM8K quality eval
+     (week-4/quant/eval_quality.py, output in eval.log); added in task 5
   6. ALWAYS stop the server again, also after a crash or Ctrl+C
   7. write run.json: profile, launch command, versions, git commit, GPU state,
      startup time, peak VRAM and the Cmax result copied from sweep.json
@@ -47,14 +49,21 @@ week-4/results/<YYYYmmdd-HHMMSS>_<profile name>/
     server.log       everything vLLM printed (which kernels it chose, warnings, errors)
     sweep.log        everything the sweep printed
     sweep/<sweep_id>/sweep.json + runs/...   the raw sweep results (same format as week 2)
+    eval.log + eval/<eval_id>/results.jsonl, summary.json   (only with --mode eval/both)
     run.json         the manifest for this whole profile run (start here)
+
+With --mode eval the folder name ends in "_eval" (e.g. ..._awq_eval), so speed
+runs and quality runs are easy to tell apart.
 
 HOW TO RUN (from the repo root, with NO server running)
 -------------------------------------------------------
     uv run python week-4/runner/run_profile.py week-4/profiles/baseline_a.yaml
     uv run python week-4/runner/run_profile.py week-4/profiles/baseline_a.yaml --dry-run
 
+    uv run python week-4/runner/run_profile.py week-4/profiles/awq.yaml --mode eval
+
 --dry-run only checks the profile and prints the launch command; it starts nothing.
+--mode    sweep (default): speed only | eval: quality only | both: sweep, then eval
 
 STILL PRACTICE-SIZE
 -------------------
@@ -89,6 +98,7 @@ REPO = WEEK4.parent                             # repo root
 WEEK2 = REPO / "week-2"
 SERVE_SH = WEEK2 / "server" / "serve.sh"
 SWEEP_PY = WEEK2 / "sweep.py"
+EVAL_PY = WEEK4 / "quant" / "eval_quality.py"
 RESULTS = WEEK4 / "results"
 
 # Reuse the small helpers from week 2 instead of copying them:
@@ -357,10 +367,20 @@ def stop_server(proc: subprocess.Popen) -> str:
 # ============================================================================
 
 
+def run_logged(cmd: list[str], log_path: Path) -> int:
+    """Run a script as a separate process. Each output line is printed live
+    AND written to the log file, so you can watch progress and still keep it."""
+    with open(log_path, "w") as log:
+        log.write("$ " + shlex.join(cmd) + "\n")
+        proc = subprocess.Popen(cmd, cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        for line in proc.stdout:
+            print(line, end="", flush=True)
+            log.write(line)
+        return proc.wait()
+
+
 def run_sweep(sweep_cfg: dict, out_dir: Path, log_path: Path) -> int:
-    """Run week-2/sweep.py as a separate process, with --out-dir pointing into
-    this profile's results folder. Each output line is printed live AND
-    written to sweep.log, so you can watch progress and still keep it."""
+    """Run week-2/sweep.py with --out-dir pointing into this profile's results folder."""
     cmd = [
         sys.executable, str(SWEEP_PY),
         "--url", URL,
@@ -369,13 +389,20 @@ def run_sweep(sweep_cfg: dict, out_dir: Path, log_path: Path) -> int:
         "--request-timeout", str(sweep_cfg["request_timeout"]),
         "--out-dir", str(out_dir),
     ]
-    with open(log_path, "w") as log:
-        log.write("$ " + shlex.join(cmd) + "\n")
-        proc = subprocess.Popen(cmd, cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
-        for line in proc.stdout:
-            print(line, end="", flush=True)
-            log.write(line)
-        return proc.wait()
+    return run_logged(cmd, log_path)
+
+
+def run_eval(out_dir: Path, log_path: Path) -> int:
+    """Run the GSM8K quality eval (task 5) against the server, results into
+    this profile's results folder. Same frozen contract for every profile."""
+    cmd = [sys.executable, str(EVAL_PY), "--url", URL, "--out-dir", str(out_dir)]
+    return run_logged(cmd, log_path)
+
+
+def find_eval_summary(out_dir: Path) -> Path | None:
+    """eval_quality.py creates exactly one <eval_id>/ folder inside out_dir."""
+    found = sorted(out_dir.glob("*/summary.json"))
+    return found[-1] if found else None
 
 
 def find_sweep_json(out_dir: Path) -> Path | None:
@@ -405,10 +432,14 @@ def server_log_highlights(log_path: Path) -> list[str]:
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Run one serving profile end to end (week 4, task 2).")
+    p = argparse.ArgumentParser(description="Run one serving profile end to end (week 4, task 2; eval mode added in task 5).")
     p.add_argument("profile", type=Path, help="path to a profile YAML, e.g. week-4/profiles/baseline_a.yaml")
     p.add_argument("--dry-run", action="store_true", help="check the profile and print the launch command only")
+    p.add_argument("--mode", choices=["sweep", "eval", "both"], default="sweep",
+                   help="sweep = speed (default), eval = GSM8K quality, both = sweep then eval")
     args = p.parse_args()
+    do_sweep = args.mode in ("sweep", "both")
+    do_eval = args.mode in ("eval", "both")
 
     # ---- 1. Profile ----------------------------------------------------------
     profile_path = args.profile.resolve()
@@ -421,7 +452,9 @@ def main() -> None:
     print(f"Changes    : {profile['description'].strip()}")
     print(f"Hypothesis : {profile['hypothesis'].strip()}")
     print(f"Launch     : {launch_text}")
-    print(f"Sweep      : {profile['sweep']}")
+    print(f"Mode       : {args.mode}")
+    if do_sweep:
+        print(f"Sweep      : {profile['sweep']}")
     if args.dry_run:
         print("\n--dry-run: nothing started.")
         return
@@ -435,7 +468,8 @@ def main() -> None:
           "(Windows itself takes ~1 GiB; much more means something else holds the GPU)")
 
     started = datetime.datetime.now().astimezone()
-    out_dir = RESULTS / f"{started:%Y%m%d-%H%M%S}_{profile['name']}"
+    suffix = "_eval" if args.mode == "eval" else ""
+    out_dir = RESULTS / f"{started:%Y%m%d-%H%M%S}_{profile['name']}{suffix}"
     out_dir.mkdir(parents=True)
     (out_dir / "profile.yaml").write_text(profile_path.read_text())
     server_log = out_dir / "server.log"
@@ -446,6 +480,7 @@ def main() -> None:
         "profile_sha256": sha256_of_file(profile_path),
         "profile": profile,
         "started_at": started.isoformat(),
+        "mode": args.mode,
         "launch": {
             "command": cmd,
             "env_overrides": env_overrides,
@@ -478,12 +513,22 @@ def main() -> None:
         print(f"Server ready after {startup_s:.0f} s. "
               f"VRAM in use now: {record['gpu_after_ready'] and record['gpu_after_ready'].get('memory.used')} MiB\n")
 
-        # ---- 5. Sweep (+ peak VRAM) ---------------------------------------------
-        sampler.start()
-        sweep_rc = run_sweep(profile["sweep"], out_dir / "sweep", out_dir / "sweep.log")
-        sampler.stop()
-        record["sweep_exit_code"] = sweep_rc
-        record["status"] = "done" if sweep_rc == 0 else "sweep failed"
+        # ---- 5. Sweep (+ peak VRAM) and/or quality eval ---------------------------
+        failures = []
+        if do_sweep:
+            sampler.start()
+            sweep_rc = run_sweep(profile["sweep"], out_dir / "sweep", out_dir / "sweep.log")
+            sampler.stop()
+            record["sweep_exit_code"] = sweep_rc
+            if sweep_rc != 0:
+                failures.append("sweep failed")
+        if do_eval:
+            print("\nQuality eval (GSM8K)...")
+            eval_rc = run_eval(out_dir / "eval", out_dir / "eval.log")
+            record["eval_exit_code"] = eval_rc
+            if eval_rc != 0:
+                failures.append("eval failed")
+        record["status"] = "done" if not failures else ", ".join(failures)
     except KeyboardInterrupt:
         record["status"] = "interrupted (Ctrl+C)"
         print("\nInterrupted: stopping the server...")
@@ -509,6 +554,17 @@ def main() -> None:
             record["sweep_json"] = str(show(sweep_json))
             record["cmax"] = sweep.get("cmax")
             record["sweep_total_elapsed_s"] = sweep.get("total_elapsed_s")
+        eval_summary = find_eval_summary(out_dir / "eval")
+        if eval_summary:
+            ev = json.loads(eval_summary.read_text())
+            record["eval"] = {
+                "summary_json": str(show(eval_summary)),
+                "results_jsonl": str(show(eval_summary.parent / "results.jsonl")),
+                "accuracy_pct": ev.get("accuracy_pct"),
+                "n": ev.get("n"),
+                "failed_requests": ev.get("failed_requests"),
+                "truncated_at_max_tokens": ev.get("truncated_at_max_tokens"),
+            }
         if server_log.exists():
             record["server_log_highlights"] = server_log_highlights(server_log)
         record["finished_at"] = datetime.datetime.now().astimezone().isoformat()
@@ -525,6 +581,10 @@ def main() -> None:
         lim = r.get("limiting")
         extra = f"  (first failure at c={lim['at_concurrency']}: {', '.join(lim['failed_checks'])})" if lim else ""
         print(f"Cmax {wl:<5} : {r['cmax']}{extra}")
+    if record.get("eval"):
+        e = record["eval"]
+        print(f"GSM8K      : {e['accuracy_pct']}% of {e['n']}  "
+              f"(failed {e['failed_requests']}, truncated {e['truncated_at_max_tokens']})")
     print(f"Hypothesis : {profile['hypothesis'].strip()}")
     print("            -> held or not? Write it down before running the next profile.")
     if record["status"] != "done":
