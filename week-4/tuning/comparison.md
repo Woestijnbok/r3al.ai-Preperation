@@ -1,0 +1,17 @@
+# Week 4, task 4: profile comparison
+
+| run (time_profile) | status | Cmax chat | Cmax long | chat c32 TTFT p95 ms | vs base | chat c32 ITL p95 ms | vs base | chat c32 out tok/s | vs base | chat c64 TTFT p95 ms | chat c64 SLO ok | long c1 TTFT p95 ms | vs base | startup s | peak VRAM MiB |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20261126-160451_baseline_a | done | 32 (c64: ttft_p95<=1s) | 1 (c2: ttft_p95<=1s) | 958 (735-989) | (base) | 19.0 (19.0-19.2) | (base) | 1331 (1325-1336) | (base) | 1043 | 29% | 851 (843-854) | (base) | 47 | 11362 |
+| 20261126-163022_mbt_512 | done | 64 | 1 (c2: ttft_p95<=1s) | 388 | -59% | 74.2 | +291% | 1278 | -4% | 622 (620-622) | 100% (100%-100%) | 914 (913-930) | +7% | 73 | 11463 |
+| 20261126-163607_mbt_8192 | done | 16 (c32: ttft_p95<=1s) | 1 (c2: ttft_p95<=1s) | 1764 | +84% | 19.1 | +1% | 1338 | +1% | not run | not run | 866 (851-867) | +2% | 75 | 11911 |
+| 20261126-164047_seqs_32 | done | 32 (c64: ttft_p95<=1s) | 1 (c2: ttft_p95<=1s) | 947 (737-948) | -1% | 19.2 (19.2-19.2) | +1% | 1329 (1329-1330) | -0% | 7665 | 0% | 848 (847-848) | -0% | 67 | 10938 |
+| 20261126-164616_no_prefix_cache | done | 32 (c64: ttft_p95<=1s) | 1 (c2: ttft_p95<=1s) | 963 (741-964) | +1% | 19.2 (19.0-19.2) | +1% | 1330 (1327-1330) | -0% | 1044 | 55% | 845 (845-845) | -1% | 42 | 11166 |
+| 20261126-165104_kv_2gib | done | 32 (c64: ttft_p95<=1s) | 1 (c2: ttft_p95<=1s) | 963 (963-964) | +1% | 19.1 (19.0-19.2) | +1% | 1331 (1331-1332) | +0% | 1051 | 26% | 848 (847-849) | -0% | 42 | 7003 |
+
+Values: median over the repeats at that level, range in brackets when it ran more than once.
+'not run': the sweep stopped earlier (first failure at a lower level).
+'vs base': change of the median against the newest 'baseline_a' run.
+For TTFT and ITL lower is better; for out tok/s higher is better.
+Peak VRAM includes what Windows uses (~1.2 GiB); 12,288 MiB total, >= 10% headroom = <= 11,059 MiB.
+Practice-size sweeps: a difference inside the baseline's own repeat range is noise, not a result.

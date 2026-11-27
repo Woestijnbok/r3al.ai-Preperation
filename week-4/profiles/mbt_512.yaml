@@ -1,0 +1,20 @@
+# Task 4, lever 1 of 5: SMALLER token budget per scheduler step.
+#
+# --max-num-batched-tokens is the most tokens (decode + prefill together) one
+# forward pass may process. vLLM's default on an RTX 3060 is 2048 (read from
+# vllm/engine/arg_utils.py, vLLM 0.33.0). With chunked prefill on, a prompt
+# bigger than the budget is cut into chunks: at 512, a 6,000-token long
+# document needs ~12 steps instead of ~3, and a 500-token chat prompt fills a
+# whole step on its own.
+name: mbt_512
+description: --max-num-batched-tokens 512 (default 2048); everything else as baseline A.
+hypothesis: >
+  ITL p95 at chat c=32 goes down (decode steps no longer share time with big
+  prefill chunks), but TTFT goes up because every prefill takes more steps.
+  Chat c=32 is already at the 1 s TTFT edge, so chat Cmax drops to 16.
+  Long c=1 TTFT rises above 0.84 s and may fail, giving long Cmax 0.
+extra_flags: ["--max-num-batched-tokens", "512"]
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

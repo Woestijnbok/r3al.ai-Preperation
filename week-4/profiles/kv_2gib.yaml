@@ -1,0 +1,19 @@
+# Task 4, lever 5 of 5: a much SMALLER KV cache.
+#
+# serve.sh fixes the KV cache at 6,509,378,560 bytes (6.06 GiB = 227,024
+# tokens, as printed in baseline A's server.log). vLLM keeps the LAST value of
+# a repeated flag, so this extra flag overrides serve.sh's value.
+# 2 GiB / 28 KiB per token (Qwen2.5-1.5B: 2 x 28 layers x 2 KV heads x 128 x 2 B)
+# = ~74,900 tokens. Chat c=64 needs ~64 x 800 = ~51,000; long c=2 ~13,000.
+name: kv_2gib
+description: --kv-cache-memory-bytes 2147483648 (2 GiB instead of 6.06 GiB); everything else as baseline A.
+hypothesis: >
+  Same Cmax and same latency numbers as baseline A, because even chat c=64
+  uses only ~51k of the ~75k tokens: KV capacity is not this setup's limit.
+  Peak VRAM drops by ~4 GiB, which would fix baseline A's ~7.5% headroom
+  (the brief asks for >= 10%).
+extra_flags: ["--kv-cache-memory-bytes", "2147483648"]
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

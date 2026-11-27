@@ -1,0 +1,16 @@
+# Task 4, lever 4 of 5: prefix caching OFF (default on).
+#
+# loadgen.py puts a unique hash at the very start of every prompt, so no
+# 16-token block is ever shared and the cache should never hit. Each loadgen
+# manifest records the hit rate during the run (expected ~0% in baseline A).
+name: no_prefix_cache
+description: --disable-prefix-caching (default on); everything else as baseline A.
+hypothesis: >
+  No measurable change in any metric, because our prompts never share a
+  prefix. A clear difference would mean the harness was getting cache hits
+  after all (or that hashing blocks costs real time).
+extra_flags: ["--disable-prefix-caching"]
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

@@ -1,0 +1,28 @@
+$ /home/artuur/r3al.ai-Preperation/.venv/bin/python /home/artuur/r3al.ai-Preperation/week-2/sweep.py --url http://127.0.0.1:8000 --workloads chat,long --max-minutes 10 --request-timeout 60 --out-dir /home/artuur/r3al.ai-Preperation/week-4/results/20261126-163607_mbt_8192/sweep
+Sweep 20261126-163723_sweep  (time budget 10 min)
+PRACTICE-SIZE SAMPLE: 1 warmup + 2 measured rounds per user per level, 1 screening repeat, 3 repeats only at the boundary, one long-running server. p95/p99 are not trustworthy. The brief requires >=2 min warmup and 3 independent trials of >=10 min and >=1,000 requests for finalists, plus refinement between the last pass and first fail.
+
+[chat] screening: levels [1, 2, 4, 8, 16, 32, 64]
+  chat  c=1   repeat 1: TTFT p95 73 ms, decode p05 90.8 tok/s, 89 tok/s total -> PASS  (11s)
+  chat  c=2   repeat 1: TTFT p95 132 ms, decode p05 85.9 tok/s, 168 tok/s total -> PASS  (11s)
+  chat  c=4   repeat 1: TTFT p95 252 ms, decode p05 81.1 tok/s, 318 tok/s total -> PASS  (12s)
+  chat  c=8   repeat 1: TTFT p95 494 ms, decode p05 73.4 tok/s, 575 tok/s total -> PASS  (13s)
+  chat  c=16  repeat 1: TTFT p95 931 ms, decode p05 69.4 tok/s, 978 tok/s total -> PASS  (15s)
+  chat  c=32  repeat 1: TTFT p95 1764 ms, decode p05 43.2 tok/s, 1338 tok/s total -> FAIL (compliant_share>=95%, ttft_p95<=1s)  (23s)
+[chat] boundary check: c=16, repeats 2..3
+  chat  c=16  repeat 2: TTFT p95 939 ms, decode p05 69.0 tok/s, 973 tok/s total -> PASS  (15s)
+  chat  c=16  repeat 3: TTFT p95 935 ms, decode p05 68.9 tok/s, 971 tok/s total -> PASS  (15s)
+
+[long] screening: levels [1, 2, 4, 8, 16]
+  long  c=1   repeat 1: TTFT p95 866 ms, decode p05 83.0 tok/s, 73 tok/s total -> PASS  (21s)
+  long  c=2   repeat 1: TTFT p95 1681 ms, decode p05 69.1 tok/s, 124 tok/s total -> FAIL (compliant_share>=95%, ttft_p95<=1s)  (25s)
+[long] boundary check: c=1, repeats 2..3
+  long  c=1   repeat 2: TTFT p95 867 ms, decode p05 83.0 tok/s, 73 tok/s total -> PASS  (21s)
+  long  c=1   repeat 3: TTFT p95 851 ms, decode p05 82.6 tok/s, 73 tok/s total -> PASS  (21s)
+
+Done in 3.4 min.  Details: /home/artuur/r3al.ai-Preperation/week-4/results/20261126-163607_mbt_8192/sweep/20261126-163723_sweep/sweep.json
+
+  chat  Cmax = 16   (first failure at c=32: compliant_share>=95%, ttft_p95<=1s)
+  long  Cmax = 1   (first failure at c=2: compliant_share>=95%, ttft_p95<=1s)
+
+  Reminder: practice-size sample, see disclaimer above.

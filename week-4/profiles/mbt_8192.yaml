@@ -1,0 +1,17 @@
+# Task 4, lever 2 of 5: BIGGER token budget per scheduler step.
+#
+# At 8192 a whole 6,000-token long document fits in ONE step (default 2048 ->
+# ~3 steps), and up to ~16 chat prompts of 500 tokens can be prefilled together.
+name: mbt_8192
+description: --max-num-batched-tokens 8192 (default 2048); everything else as baseline A.
+hypothesis: >
+  Long c=1 TTFT drops a little (one forward pass instead of three, less
+  per-step overhead) but long c=2 still fails: two 6,000-token prefills still
+  have to be computed one after the other, so long Cmax stays 1.
+  Chat TTFT p95 at c=32 drops (queued prompts are prefilled sooner) while
+  ITL p95 rises (running decodes wait for bigger prefill steps).
+extra_flags: ["--max-num-batched-tokens", "8192"]
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

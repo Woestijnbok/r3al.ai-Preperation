@@ -1,0 +1,19 @@
+# Task 4, lever 3 of 5: cap the number of requests running at once.
+#
+# --max-num-seqs is how many requests the scheduler keeps "running" together.
+# Default on this GPU: 256, so at c <= 64 it never limits anything. At 32,
+# request 33+ waits in vLLM's queue until a running one finishes: admission
+# control. That wait counts in TTFT, because TTFT is client-observed.
+name: seqs_32
+description: --max-num-seqs 32 (default 256); everything else as baseline A.
+hypothesis: >
+  No change up to c=32 (the cap is never reached). At chat c=64 half the
+  requests queue, so TTFT p95 jumps far above 1 s while ITL and decode rate
+  of the running requests get BETTER than baseline at c=64 (smaller batch).
+  Cmax unchanged; the lesson is that a cap turns overload into queueing
+  instead of slower decoding for everyone.
+extra_flags: ["--max-num-seqs", "32"]
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

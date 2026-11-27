@@ -1,0 +1,81 @@
+{
+  "run_id": "20261126-163545_long_c1_79ac5941",
+  "workload": "long",
+  "concurrency": 1,
+  "slo": {
+    "ttft_p95_s": 1.0,
+    "itl_p95_s": 0.1,
+    "decode_rate_p05_tok_s": 20.0,
+    "completion_p95_s": {
+      "chat": 17.0,
+      "long": 28.0
+    },
+    "min_compliant_share": 0.95,
+    "max_error_rate": 0.001
+  },
+  "method": {
+    "warmup": "requests with phase='warmup' are excluded from all statistics (still kept in requests.jsonl)",
+    "failed_requests": "stay in the denominator: a failed request is never SLO-compliant and counts toward the error rate. Latency percentiles are computed over successful requests only; failures show up in compliant_share and error_rate instead.",
+    "ttft": "t_first_token - t_send; first token = first streamed chunk carrying token_ids; includes queueing",
+    "completion_latency": "t_end - t_send",
+    "decode_rate": "(completion_tokens - 1) / (time of last token chunk - time of first token chunk)",
+    "itl": "pooled: gaps between consecutive token chunks of ALL successful requests in one list, then percentiles",
+    "multi_token_chunks": "a gap before a chunk carrying k>1 tokens covers k tokens; counted and reported, not split",
+    "per_request_compliance": "ok AND ttft <= ttft target AND decode_rate >= decode target AND completion <= completion target",
+    "window": "from first measured t_send to last measured t_end; used for throughput",
+    "percentile": "numpy.percentile, method='linear'"
+  },
+  "metrics_script_sha256": "f8571e555bdcdde70cbcce33051c137bf110e24a61cc13abfdbd3ebad895b206",
+  "summary": {
+    "offered": 2,
+    "ok": 2,
+    "failed": 0,
+    "compliant": 2,
+    "compliant_share": 1.0,
+    "error_rate": 0.0,
+    "ttft_s": {
+      "p50": 0.9140458265001143,
+      "p95": 0.9141857679503118,
+      "p99": 0.9141982071903294,
+      "max": 0.9142013170003338
+    },
+    "completion_s": {
+      "p50": 6.854557240500071,
+      "p95": 6.854883020249872,
+      "p99": 6.854911978449854
+    },
+    "itl_s": {
+      "p50": 0.01187774400023045,
+      "p95": 0.012248023999654833,
+      "p99": 0.013148449879063263,
+      "max": 0.014565592999133514,
+      "n_gaps": 998
+    },
+    "decode_rate_tok_s": {
+      "p05": 84.00676762092296,
+      "p50": 84.01135968645895,
+      "p95": 84.01595175199495
+    },
+    "multi_token_chunks": 0,
+    "window_s": 13.709462481001538,
+    "throughput": {
+      "output_tok_s": 72.94232004980442,
+      "completed_req_s": 0.14588464009960886,
+      "compliant_req_s": 0.14588464009960886,
+      "offered_req_s": 0.14588464009960886
+    },
+    "checks": {
+      "compliant_share>=95%": true,
+      "error_rate<=0.1%": true,
+      "ttft_p95<=1s": true,
+      "itl_p95<=100ms": true,
+      "decode_p05>=20tok/s": true,
+      "completion_p95<=28s": true
+    },
+    "pass": true,
+    "warnings": [
+      "only 2 measured requests: p99 is basically the single worst request",
+      "fewer than 20 measured requests: p95 is not meaningful either"
+    ]
+  }
+}

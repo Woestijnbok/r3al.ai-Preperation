@@ -1,0 +1,227 @@
+{
+  "profile_name": "mbt_8192",
+  "profile_file": "week-4/profiles/mbt_8192.yaml",
+  "profile_sha256": "deb9fd08ad8656f47465994d1aca9151720d78266966807b691767cbe8b114e1",
+  "profile": {
+    "name": "mbt_8192",
+    "description": "--max-num-batched-tokens 8192 (default 2048); everything else as baseline A.",
+    "hypothesis": "Long c=1 TTFT drops a little (one forward pass instead of three, less per-step overhead) but long c=2 still fails: two 6,000-token prefills still have to be computed one after the other, so long Cmax stays 1. Chat TTFT p95 at c=32 drops (queued prompts are prefilled sooner) while ITL p95 rises (running decodes wait for bigger prefill steps).\n",
+    "extra_flags": [
+      "--max-num-batched-tokens",
+      "8192"
+    ],
+    "sweep": {
+      "workloads": "chat,long",
+      "max_minutes": 10,
+      "request_timeout": 60
+    },
+    "env": {}
+  },
+  "started_at": "2026-11-26T16:36:07.975815+01:00",
+  "launch": {
+    "command": [
+      "bash",
+      "/home/artuur/r3al.ai-Preperation/week-2/server/serve.sh",
+      "--max-num-batched-tokens",
+      "8192"
+    ],
+    "env_overrides": {},
+    "as_text": "bash /home/artuur/r3al.ai-Preperation/week-2/server/serve.sh --max-num-batched-tokens 8192",
+    "serve_script_sha256": "8a5ff68158db8dbaf97aea85cd68a937779315f3d88c4cfecaa106aedc25a919",
+    "server_lockfile_sha256": "6f382d4e097dd32e0018ffd977798c2f1cdc5690d587ab508f3621829703ee2a"
+  },
+  "runner_sha256": "6cd45c63aa8829991cecbd7dfc37a2611176f4a5af12360f2268f0189b629411",
+  "sweep_sha256": "ca89e5ec5f24975ff5145bfed9fd32215a5378684b34f52b74b46391cdd22bdd",
+  "git": {
+    "commit": "892d9469fdc8fa9ce9566a8405e62bd650f36e88",
+    "dirty": true
+  },
+  "gpu_before_start": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "933",
+    "memory.free": "11183",
+    "clocks.sm": "1942",
+    "clocks.mem": "7501",
+    "power.limit": "170.00",
+    "temperature.gpu": "55.60",
+    "utilization.gpu": "1"
+  },
+  "status": "done",
+  "startup_s": 75.4,
+  "server_version": {
+    "version": "0.33.0"
+  },
+  "server_models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen2.5-1.5b",
+        "object": "model",
+        "created": 1795707443,
+        "owned_by": "vllm",
+        "root": "Qwen/Qwen2.5-1.5B-Instruct",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-8039cf4ce3539aed",
+            "object": "model_permission",
+            "created": 1795707443,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "gpu_after_ready": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "11032",
+    "memory.free": "1084",
+    "clocks.sm": "255",
+    "clocks.mem": "5001",
+    "power.limit": "170.00",
+    "temperature.gpu": "43.30",
+    "utilization.gpu": "2"
+  },
+  "sweep_exit_code": 0,
+  "server_stopped_with": "SIGINT",
+  "peak_vram_used_mib_during_sweep": 11911,
+  "vram_samples": 196,
+  "gpu_after_stop": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "888",
+    "memory.free": "11228",
+    "clocks.sm": "495",
+    "clocks.mem": "7501",
+    "power.limit": "170.00",
+    "temperature.gpu": "55.40",
+    "utilization.gpu": "1"
+  },
+  "sweep_json": "week-4/results/20261126-163607_mbt_8192/sweep/20261126-163723_sweep/sweep.json",
+  "cmax": {
+    "chat": {
+      "cmax": 16,
+      "repeats_at_cmax": 3,
+      "highest_tested": 32,
+      "limiting": {
+        "at_concurrency": 32,
+        "failed_checks": [
+          "compliant_share>=95%",
+          "ttft_p95<=1s"
+        ]
+      },
+      "note": null
+    },
+    "long": {
+      "cmax": 1,
+      "repeats_at_cmax": 3,
+      "highest_tested": 2,
+      "limiting": {
+        "at_concurrency": 2,
+        "failed_checks": [
+          "compliant_share>=95%",
+          "ttft_p95<=1s"
+        ]
+      },
+      "note": null
+    }
+  },
+  "sweep_total_elapsed_s": 201.6,
+  "server_log_highlights": [
+    "warning: `VIRTUAL_ENV=/home/artuur/r3al.ai-Preperation/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "(APIServer pid=17922) INFO 11-26 16:36:18 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen2.5-1.5B-Instruct', 'host': '127.0.0.1', 'model': 'Qwen/Qwen2.5-1.5B-Instruct', 'dtype': 'bfloat16', 'revision': '989aa7980e4cf806f80c7fef2b1adb7bc71aa306', 'max_model_len': 8192, 'served_model_name': ['qwen2.5-1.5b'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.85, 'kv_cache_memory_byt",
+    "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+    "(EngineCore pid=17955) INFO 11-26 16:36:29 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, tokenizer_revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, trust_remote_code=False, dtype",
+    "(EngineCore pid=17955) INFO 11-26 16:36:30 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_0f293f6d5a7441d98fcd7d6f2c9af470 backend=nccl",
+    "(EngineCore pid=17955) WARNING 11-26 16:36:31 [buffer_utils.py:50] Pinned memory is not available on this platform; falling back to device memory for UVA buffers.",
+    "(EngineCore pid=17955) INFO 11-26 16:36:33 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=17955) INFO 11-26 16:36:37 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=17955) INFO 11-26 16:36:39 [monitor.py:40] [backbone] Starting torch.compile",
+    "(EngineCore pid=17955) INFO 11-26 16:36:44 [backends.py:1125] [backbone] Using cache directory: /home/artuur/.cache/vllm/torch_compile_cache/522940b693/rank_0_0/backbone for vLLM's torch.compile",
+    "(EngineCore pid=17955) INFO 11-26 16:36:44 [backends.py:1187] [backbone] Dynamo bytecode transform time: 4.54 s",
+    "(EngineCore pid=17955) INFO 11-26 16:36:49 [backends.py:417] [backbone] Compiling a graph for compile range (1, 8192) takes 5.37 s",
+    "(EngineCore pid=17955) INFO 11-26 16:36:53 [backends.py:948] collected artifacts: 29 entries, 3 artifacts, 3892662 bytes total",
+    "(EngineCore pid=17955) INFO 11-26 16:36:53 [decorators.py:752] [backbone] saved AOT compiled function to /home/artuur/.cache/vllm/torch_compile_cache/torch_aot_compile/a8d3389904aa91b2bda771080b9c4fcf148b824047c8572c8ed01dad42f9da9e/rank_0_0/model",
+    "(EngineCore pid=17955) INFO 11-26 16:36:53 [monitor.py:62] [backbone] torch.compile took 13.91 s in total",
+    "(EngineCore pid=17955) INFO 11-26 16:37:01 [gpu_worker.py:676] Initial free memory 10.93 GiB, reserved 6.06 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial f",
+    "(EngineCore pid=17955) INFO 11-26 16:37:01 [kv_cache_utils.py:1147] GPU KV cache size: 227,024 tokens, Maximum concurrency for 8,192 tokens per request: 27.71x",
+    "Capturing CUDA graphs (PIECEWISE):   0%|          | 0/51 [00:00<?, ?it/s]",
+    "Capturing CUDA graphs (PIECEWISE):   2%|\u258f         | 1/51 [00:00<00:19,  2.51it/s]",
+    "Capturing CUDA graphs (PIECEWISE):   4%|\u258d         | 2/51 [00:00<00:12,  3.98it/s]",
+    "Capturing CUDA graphs (PIECEWISE):   6%|\u258c         | 3/51 [00:00<00:09,  4.94it/s]",
+    "Capturing CUDA graphs (PIECEWISE):   8%|\u258a         | 4/51 [00:00<00:08,  5.48it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  10%|\u2589         | 5/51 [00:00<00:07,  5.91it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  12%|\u2588\u258f        | 6/51 [00:01<00:07,  6.21it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  14%|\u2588\u258e        | 7/51 [00:01<00:06,  6.47it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  16%|\u2588\u258c        | 8/51 [00:01<00:06,  6.55it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  18%|\u2588\u258a        | 9/51 [00:01<00:06,  6.73it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  20%|\u2588\u2589        | 10/51 [00:01<00:05,  6.89it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  22%|\u2588\u2588\u258f       | 11/51 [00:01<00:05,  6.97it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  24%|\u2588\u2588\u258e       | 12/51 [00:01<00:05,  6.98it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  25%|\u2588\u2588\u258c       | 13/51 [00:02<00:05,  7.02it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  27%|\u2588\u2588\u258b       | 14/51 [00:02<00:05,  7.12it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  29%|\u2588\u2588\u2589       | 15/51 [00:02<00:05,  7.16it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  31%|\u2588\u2588\u2588\u258f      | 16/51 [00:02<00:04,  7.16it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  35%|\u2588\u2588\u2588\u258c      | 18/51 [00:02<00:03,  8.44it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  39%|\u2588\u2588\u2588\u2589      | 20/51 [00:02<00:03,  9.13it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  43%|\u2588\u2588\u2588\u2588\u258e     | 22/51 [00:03<00:03,  9.38it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  47%|\u2588\u2588\u2588\u2588\u258b     | 24/51 [00:03<00:02,  9.80it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  51%|\u2588\u2588\u2588\u2588\u2588     | 26/51 [00:03<00:02, 10.29it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  55%|\u2588\u2588\u2588\u2588\u2588\u258d    | 28/51 [00:03<00:02, 10.61it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  59%|\u2588\u2588\u2588\u2588\u2588\u2589    | 30/51 [00:03<00:01, 10.93it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  63%|\u2588\u2588\u2588\u2588\u2588\u2588\u258e   | 32/51 [00:04<00:01, 10.84it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  67%|\u2588\u2588\u2588\u2588\u2588\u2588\u258b   | 34/51 [00:04<00:01, 11.04it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  71%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588   | 36/51 [00:04<00:01, 11.48it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  75%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 38/51 [00:04<00:01, 11.76it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  78%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a  | 40/51 [00:04<00:00, 11.96it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  82%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f | 42/51 [00:04<00:00, 12.06it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  86%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258b | 44/51 [00:05<00:00, 11.90it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  90%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588 | 46/51 [00:05<00:00, 11.63it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  94%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d| 48/51 [00:05<00:00, 11.56it/s]",
+    "Capturing CUDA graphs (PIECEWISE):  98%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258a| 50/51 [00:05<00:00, 11.31it/s]",
+    "Capturing CUDA graphs (PIECEWISE): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 51/51 [00:05<00:00,  9.06it/s]",
+    "Capturing CUDA graphs (FULL):   0%|          | 0/35 [00:00<?, ?it/s]",
+    "Capturing CUDA graphs (FULL):   6%|\u258c         | 2/35 [00:00<00:02, 13.48it/s]",
+    "Capturing CUDA graphs (FULL):  11%|\u2588\u258f        | 4/35 [00:00<00:02, 14.02it/s]",
+    "Capturing CUDA graphs (FULL):  17%|\u2588\u258b        | 6/35 [00:00<00:01, 15.45it/s]",
+    "Capturing CUDA graphs (FULL):  23%|\u2588\u2588\u258e       | 8/35 [00:00<00:01, 16.48it/s]",
+    "Capturing CUDA graphs (FULL):  29%|\u2588\u2588\u258a       | 10/35 [00:00<00:01, 17.14it/s]",
+    "Capturing CUDA graphs (FULL):  34%|\u2588\u2588\u2588\u258d      | 12/35 [00:00<00:01, 17.93it/s]",
+    "Capturing CUDA graphs (FULL):  43%|\u2588\u2588\u2588\u2588\u258e     | 15/35 [00:00<00:01, 18.85it/s]",
+    "Capturing CUDA graphs (FULL):  51%|\u2588\u2588\u2588\u2588\u2588\u258f    | 18/35 [00:01<00:00, 19.18it/s]",
+    "Capturing CUDA graphs (FULL):  60%|\u2588\u2588\u2588\u2588\u2588\u2588    | 21/35 [00:01<00:00, 19.90it/s]",
+    "Capturing CUDA graphs (FULL):  66%|\u2588\u2588\u2588\u2588\u2588\u2588\u258c   | 23/35 [00:01<00:00, 19.67it/s]",
+    "Capturing CUDA graphs (FULL):  74%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258d  | 26/35 [00:01<00:00, 21.40it/s]",
+    "Capturing CUDA graphs (FULL):  83%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258e | 29/35 [00:01<00:00, 21.57it/s]",
+    "Capturing CUDA graphs (FULL):  91%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u258f| 32/35 [00:01<00:00, 21.18it/s]",
+    "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 35/35 [00:01<00:00, 22.36it/s]",
+    "Capturing CUDA graphs (FULL): 100%|\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588| 35/35 [00:01<00:00, 19.62it/s]",
+    "(EngineCore pid=17955) INFO 11-26 16:37:20 [jit_monitor.py:84] Kernel JIT monitor activated; monitored JIT compilations during inference will use mode=warn.",
+    "(EngineCore pid=17955) INFO 11-26 16:37:21 [core.py:405] init engine (profile, create kv cache, warmup model) took 43.58 s (compilation: 13.91 s)",
+    "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+    "(APIServer pid=17922) INFO 11-26 16:37:32 [loggers.py:335] Engine 000: Avg prompt throughput: 131.3 tokens/s, Avg generation throughput: 66.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.3%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=17922) INFO 11-26 16:37:42 [loggers.py:335] Engine 000: Avg prompt throughput: 300.0 tokens/s, Avg generation throughput: 149.9 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.5%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=17922) INFO 11-26 16:37:52 [loggers.py:335] Engine 000: Avg prompt throughput: 400.0 tokens/s, Avg generation throughput: 271.4 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.4%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=17922) INFO 11-26 16:38:02 [loggers.py:335] Engine 000: Avg prompt throughput: 1000.0 tokens/s, Avg generation throughput: 428.2 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.0%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=17922) INFO 11-26 16:38:12 [loggers.py:335] Engine 000: Avg prompt throughput: 1199.9 tokens/s, Avg generation throughput: 623.5 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.4%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=17922) INFO 11-26 16:38:22 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.9 tokens/s, Avg generation throughput: 986.7 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.6%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=17922) INFO 11-26 16:38:32 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.7 tokens/s, Avg generation throughput: 1149.1 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 11.1%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=17922) INFO 11-26 16:38:42 [loggers.py:335] Engine 000: Avg prompt throughput: 3199.4 tokens/s, Avg generation throughput: 1148.6 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 7.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=17922) INFO 11-26 16:38:52 [loggers.py:335] Engine 000: Avg prompt throughput: 799.9 tokens/s, Avg generation throughput: 1307.0 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.6%, Prefix cache hit rate: 0.0%"
+  ],
+  "finished_at": "2026-11-26T16:40:47.524769+01:00"
+}
