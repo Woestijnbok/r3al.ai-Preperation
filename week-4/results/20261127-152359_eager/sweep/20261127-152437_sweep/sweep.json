@@ -1,0 +1,288 @@
+{
+  "sweep_id": "20261127-152437_sweep",
+  "started_at": "2026-11-27T15:24:37.944311+01:00",
+  "command": "/home/artuur/r3al.ai-Preperation/week-2/sweep.py --url http://127.0.0.1:8000 --workloads chat,long --max-minutes 10 --request-timeout 60 --out-dir /home/artuur/r3al.ai-Preperation/week-4/results/20261127-152359_eager/sweep",
+  "disclaimer": "PRACTICE-SIZE SAMPLE: 1 warmup + 2 measured rounds per user per level, 1 screening repeat, 3 repeats only at the boundary, one long-running server. p95/p99 are not trustworthy. The brief requires >=2 min warmup and 3 independent trials of >=10 min and >=1,000 requests for finalists, plus refinement between the last pass and first fail.",
+  "plan": {
+    "levels": {
+      "chat": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32,
+        64
+      ],
+      "long": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ]
+    },
+    "warmup_rounds_per_user": 1,
+    "measured_rounds_per_user": 2,
+    "total_repeats_at_boundary": 3,
+    "early_stop_on_first_fail": true,
+    "max_minutes": 10.0,
+    "request_timeout_s": 60.0
+  },
+  "slo": {
+    "ttft_p95_s": 1.0,
+    "itl_p95_s": 0.1,
+    "decode_rate_p05_tok_s": 20.0,
+    "completion_p95_s": {
+      "chat": 17.0,
+      "long": 28.0
+    },
+    "min_compliant_share": 0.95,
+    "max_error_rate": 0.001
+  },
+  "total_elapsed_s": 415.1,
+  "cmax": {
+    "chat": {
+      "cmax": 32,
+      "repeats_at_cmax": 3,
+      "highest_tested": 64,
+      "limiting": {
+        "at_concurrency": 64,
+        "failed_checks": [
+          "compliant_share>=95%",
+          "ttft_p95<=1s"
+        ]
+      },
+      "note": null
+    },
+    "long": {
+      "cmax": 1,
+      "repeats_at_cmax": 3,
+      "highest_tested": 2,
+      "limiting": {
+        "at_concurrency": 2,
+        "failed_checks": [
+          "compliant_share>=95%",
+          "ttft_p95<=1s"
+        ]
+      },
+      "note": null
+    }
+  },
+  "runs": [
+    {
+      "workload": "chat",
+      "concurrency": 1,
+      "repeat": 1,
+      "elapsed_s": 23.1,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152438_chat_c1_757bd848",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 75,
+        "itl_p95_ms": 33.0,
+        "decode_p05_tok_s": 40.6,
+        "compliant_share": 1.0,
+        "output_tok_s": 40
+      }
+    },
+    {
+      "workload": "chat",
+      "concurrency": 2,
+      "repeat": 1,
+      "elapsed_s": 23.6,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152501_chat_c2_87e77ef3",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 142,
+        "itl_p95_ms": 35.5,
+        "decode_p05_tok_s": 38.3,
+        "compliant_share": 1.0,
+        "output_tok_s": 77
+      }
+    },
+    {
+      "workload": "chat",
+      "concurrency": 4,
+      "repeat": 1,
+      "elapsed_s": 24.1,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152524_chat_c4_b6d6dcc7",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 279,
+        "itl_p95_ms": 35.5,
+        "decode_p05_tok_s": 38.1,
+        "compliant_share": 1.0,
+        "output_tok_s": 152
+      }
+    },
+    {
+      "workload": "chat",
+      "concurrency": 8,
+      "repeat": 1,
+      "elapsed_s": 24.7,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152548_chat_c8_8d5d577d",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 475,
+        "itl_p95_ms": 37.8,
+        "decode_p05_tok_s": 37.3,
+        "compliant_share": 1.0,
+        "output_tok_s": 294
+      }
+    },
+    {
+      "workload": "chat",
+      "concurrency": 16,
+      "repeat": 1,
+      "elapsed_s": 26.9,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152613_chat_c16_4f4d3fb4",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 726,
+        "itl_p95_ms": 37.0,
+        "decode_p05_tok_s": 34.9,
+        "compliant_share": 1.0,
+        "output_tok_s": 545
+      }
+    },
+    {
+      "workload": "chat",
+      "concurrency": 32,
+      "repeat": 1,
+      "elapsed_s": 30.9,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152640_chat_c32_d9b88c5c",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 758,
+        "itl_p95_ms": 36.8,
+        "decode_p05_tok_s": 30.8,
+        "compliant_share": 1.0,
+        "output_tok_s": 957
+      }
+    },
+    {
+      "workload": "chat",
+      "concurrency": 64,
+      "repeat": 1,
+      "elapsed_s": 37.5,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152711_chat_c64_78ebc37c",
+      "pass": false,
+      "failed_checks": [
+        "compliant_share>=95%",
+        "ttft_p95<=1s"
+      ],
+      "key_numbers": {
+        "ttft_p95_ms": 1069,
+        "itl_p95_ms": 46.4,
+        "decode_p05_tok_s": 25.6,
+        "compliant_share": 0.625,
+        "output_tok_s": 1561
+      }
+    },
+    {
+      "workload": "chat",
+      "concurrency": 32,
+      "repeat": 2,
+      "elapsed_s": 30.0,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152748_chat_c32_75b01ce7",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 757,
+        "itl_p95_ms": 36.9,
+        "decode_p05_tok_s": 31.5,
+        "compliant_share": 1.0,
+        "output_tok_s": 973
+      }
+    },
+    {
+      "workload": "chat",
+      "concurrency": 32,
+      "repeat": 3,
+      "elapsed_s": 30.5,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152818_chat_c32_87dfb763",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 994,
+        "itl_p95_ms": 37.2,
+        "decode_p05_tok_s": 31.1,
+        "compliant_share": 1.0,
+        "output_tok_s": 958
+      }
+    },
+    {
+      "workload": "long",
+      "concurrency": 1,
+      "repeat": 1,
+      "elapsed_s": 40.0,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152849_long_c1_89c6784a",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 876,
+        "itl_p95_ms": 33.3,
+        "decode_p05_tok_s": 39.7,
+        "compliant_share": 1.0,
+        "output_tok_s": 38
+      }
+    },
+    {
+      "workload": "long",
+      "concurrency": 2,
+      "repeat": 1,
+      "elapsed_s": 43.1,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-152929_long_c2_df759a78",
+      "pass": false,
+      "failed_checks": [
+        "compliant_share>=95%",
+        "ttft_p95<=1s"
+      ],
+      "key_numbers": {
+        "ttft_p95_ms": 1446,
+        "itl_p95_ms": 34.9,
+        "decode_p05_tok_s": 37.1,
+        "compliant_share": 0.5,
+        "output_tok_s": 70
+      }
+    },
+    {
+      "workload": "long",
+      "concurrency": 1,
+      "repeat": 2,
+      "elapsed_s": 40.0,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-153012_long_c1_728a998a",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 874,
+        "itl_p95_ms": 33.8,
+        "decode_p05_tok_s": 39.6,
+        "compliant_share": 1.0,
+        "output_tok_s": 38
+      }
+    },
+    {
+      "workload": "long",
+      "concurrency": 1,
+      "repeat": 3,
+      "elapsed_s": 40.5,
+      "run_dir": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/runs/20261127-153052_long_c1_6d01f4ee",
+      "pass": true,
+      "failed_checks": [],
+      "key_numbers": {
+        "ttft_p95_ms": 872,
+        "itl_p95_ms": 34.1,
+        "decode_p05_tok_s": 39.7,
+        "compliant_share": 1.0,
+        "output_tok_s": 37
+      }
+    }
+  ]
+}

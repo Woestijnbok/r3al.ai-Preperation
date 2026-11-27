@@ -1,0 +1,22 @@
+# Task 7, profile 2 of 2: torch.compile ON, CUDA graphs OFF.
+#
+# Together with baseline A (both on) and eager (both off) this splits the
+# two effects:
+#   baseline A vs compile_no_graphs  -> what CUDA graphs buy
+#   compile_no_graphs vs eager       -> what torch.compile (fusion) buys
+# -cc.cudagraph_mode=NONE is vLLM's shorthand for
+# --compilation-config '{"cudagraph_mode": "NONE"}'.
+name: compile_no_graphs
+description: -cc.cudagraph_mode=NONE (torch.compile kept, CUDA graphs off); everything else as baseline A.
+hypothesis: >
+  Between baseline A and eager: fusion removes many launches and some memory
+  traffic, but every remaining launch still costs CPU time, so ITL at chat
+  c=1 is clearly worse than baseline A's 11.4 ms but better than eager.
+  Long c=1 TTFT about unchanged. Startup still pays for compiling (cache
+  miss for a new config) but not for graph capture; VRAM slightly lower
+  than baseline A.
+extra_flags: ["-cc.cudagraph_mode=NONE"]
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

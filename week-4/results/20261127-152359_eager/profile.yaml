@@ -1,0 +1,23 @@
+# Task 7, profile 1 of 2: NO torch.compile and NO CUDA graphs.
+#
+# By default vLLM 0.33 (see baseline A's server.log) does two things:
+#   1. torch.compile (mode VLLM_COMPILE, Inductor backend): the model's PyTorch
+#      code becomes fused Triton kernels (incl. its own fused add+RMSNorm)
+#   2. CUDA graphs (FULL_AND_PIECEWISE), captured for batch sizes 1..512:
+#      a decode step's kernel launches are recorded once and replayed as one
+#      unit (like a prerecorded command buffer)
+# --enforce-eager turns BOTH off: plain PyTorch, one launch per small op.
+name: eager
+description: --enforce-eager (no torch.compile, no CUDA graphs); everything else as baseline A.
+hypothesis: >
+  ITL at chat c=1 gets much worse (11.4 ms -> 20+ ms): hundreds of small
+  kernel launches per decode step, each costing CPU time, and at batch 1 that
+  overhead dominates. At chat c=32 the relative damage is smaller (more GPU
+  work per launch). Long c=1 TTFT barely changes (prefill = big compute-bound
+  kernels). Startup much faster (no compile, no capture) and less VRAM (no
+  CUDA-graph memory pool).
+extra_flags: ["--enforce-eager"]
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

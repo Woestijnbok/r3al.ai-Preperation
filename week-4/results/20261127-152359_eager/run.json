@@ -1,0 +1,208 @@
+{
+  "profile_name": "eager",
+  "profile_file": "week-4/profiles/eager.yaml",
+  "profile_sha256": "c235b995eb6f999775eded899825da55dfba5074fc261732b4293f6e6ecec079",
+  "profile": {
+    "name": "eager",
+    "description": "--enforce-eager (no torch.compile, no CUDA graphs); everything else as baseline A.",
+    "hypothesis": "ITL at chat c=1 gets much worse (11.4 ms -> 20+ ms): hundreds of small kernel launches per decode step, each costing CPU time, and at batch 1 that overhead dominates. At chat c=32 the relative damage is smaller (more GPU work per launch). Long c=1 TTFT barely changes (prefill = big compute-bound kernels). Startup much faster (no compile, no capture) and less VRAM (no CUDA-graph memory pool).\n",
+    "extra_flags": [
+      "--enforce-eager"
+    ],
+    "sweep": {
+      "workloads": "chat,long",
+      "max_minutes": 10,
+      "request_timeout": 60
+    },
+    "env": {}
+  },
+  "started_at": "2026-11-27T15:23:59.870855+01:00",
+  "mode": "sweep",
+  "launch": {
+    "command": [
+      "bash",
+      "/home/artuur/r3al.ai-Preperation/week-2/server/serve.sh",
+      "--enforce-eager"
+    ],
+    "env_overrides": {},
+    "as_text": "bash /home/artuur/r3al.ai-Preperation/week-2/server/serve.sh --enforce-eager",
+    "serve_script_sha256": "8a5ff68158db8dbaf97aea85cd68a937779315f3d88c4cfecaa106aedc25a919",
+    "server_lockfile_sha256": "6f382d4e097dd32e0018ffd977798c2f1cdc5690d587ab508f3621829703ee2a"
+  },
+  "runner_sha256": "74ef1fb3de88b5d772c460d439807a728a07b2f62a5a412c770a5acb6e6405a8",
+  "sweep_sha256": "ca89e5ec5f24975ff5145bfed9fd32215a5378684b34f52b74b46391cdd22bdd",
+  "git": {
+    "commit": "5cf8e84326c07c83b05d4c58b37f6adb39cab916",
+    "dirty": true
+  },
+  "gpu_before_start": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "699",
+    "memory.free": "11417",
+    "clocks.sm": "210",
+    "clocks.mem": "405",
+    "power.limit": "170.00",
+    "temperature.gpu": "46.10",
+    "utilization.gpu": "20"
+  },
+  "status": "done",
+  "startup_s": 37.7,
+  "server_version": {
+    "version": "0.33.0"
+  },
+  "server_models": {
+    "object": "list",
+    "data": [
+      {
+        "id": "qwen2.5-1.5b",
+        "object": "model",
+        "created": 1795789477,
+        "owned_by": "vllm",
+        "root": "Qwen/Qwen2.5-1.5B-Instruct",
+        "parent": null,
+        "max_model_len": 8192,
+        "permission": [
+          {
+            "id": "modelperm-9d3f70eb78ee84b1",
+            "object": "model_permission",
+            "created": 1795789477,
+            "allow_create_engine": false,
+            "allow_sampling": true,
+            "allow_logprobs": true,
+            "allow_search_indices": false,
+            "allow_view": true,
+            "allow_fine_tuning": false,
+            "organization": "*",
+            "group": null,
+            "is_blocking": false
+          }
+        ]
+      }
+    ]
+  },
+  "gpu_after_ready": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "10732",
+    "memory.free": "1384",
+    "clocks.sm": "480",
+    "clocks.mem": "5001",
+    "power.limit": "170.00",
+    "temperature.gpu": "49.30",
+    "utilization.gpu": "6"
+  },
+  "sweep_exit_code": 0,
+  "server_stopped_with": "SIGINT",
+  "peak_vram_used_mib_during_sweep": 10781,
+  "vram_samples": 402,
+  "gpu_after_stop": {
+    "name": "NVIDIA GeForce RTX 3060",
+    "driver_version": "621.24",
+    "memory.total": "12288",
+    "memory.used": "654",
+    "memory.free": "11462",
+    "clocks.sm": "1942",
+    "clocks.mem": "7501",
+    "power.limit": "170.00",
+    "temperature.gpu": "53.40",
+    "utilization.gpu": "2"
+  },
+  "sweep_json": "week-4/results/20261127-152359_eager/sweep/20261127-152437_sweep/sweep.json",
+  "cmax": {
+    "chat": {
+      "cmax": 32,
+      "repeats_at_cmax": 3,
+      "highest_tested": 64,
+      "limiting": {
+        "at_concurrency": 64,
+        "failed_checks": [
+          "compliant_share>=95%",
+          "ttft_p95<=1s"
+        ]
+      },
+      "note": null
+    },
+    "long": {
+      "cmax": 1,
+      "repeats_at_cmax": 3,
+      "highest_tested": 2,
+      "limiting": {
+        "at_concurrency": 2,
+        "failed_checks": [
+          "compliant_share>=95%",
+          "ttft_p95<=1s"
+        ]
+      },
+      "note": null
+    }
+  },
+  "sweep_total_elapsed_s": 415.1,
+  "server_log_highlights": [
+    "warning: `VIRTUAL_ENV=/home/artuur/r3al.ai-Preperation/.venv` does not match the project environment path `.venv` and will be ignored; use `--active` to target the active environment instead",
+    "(APIServer pid=36807) INFO 11-27 15:24:14 [startup.py:96] non-default args: {'model_tag': 'Qwen/Qwen2.5-1.5B-Instruct', 'host': '127.0.0.1', 'model': 'Qwen/Qwen2.5-1.5B-Instruct', 'dtype': 'bfloat16', 'revision': '989aa7980e4cf806f80c7fef2b1adb7bc71aa306', 'max_model_len': 8192, 'enforce_eager': True, 'served_model_name': ['qwen2.5-1.5b'], 'generation_config': 'vllm', 'gpu_memory_utilization': 0.8",
+    "Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.",
+    "(APIServer pid=36807) WARNING 11-27 15:24:15 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False",
+    "(APIServer pid=36807) WARNING 11-27 15:24:15 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.",
+    "(APIServer pid=36807) INFO 11-27 15:24:15 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant",
+    "(EngineCore pid=36995) INFO 11-27 15:24:25 [core.py:139] Initializing a V1 LLM engine (v0.33.0) with config: model='Qwen/Qwen2.5-1.5B-Instruct', speculative_config=None, tokenizer='Qwen/Qwen2.5-1.5B-Instruct', skip_tokenizer_init=False, tokenizer_mode=auto, revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, tokenizer_revision=989aa7980e4cf806f80c7fef2b1adb7bc71aa306, trust_remote_code=False, dtype",
+    "(EngineCore pid=36995) INFO 11-27 15:24:27 [parallel_state.py:1929] world_size=1 rank=0 local_rank=0 distributed_init_method=file:///tmp/vllm_dist_e12936e1684641c6acd9d3798b8a8761 backend=nccl",
+    "(EngineCore pid=36995) WARNING 11-27 15:24:28 [buffer_utils.py:50] Pinned memory is not available on this platform; falling back to device memory for UVA buffers.",
+    "(EngineCore pid=36995) INFO 11-27 15:24:29 [cuda.py:508] Using FLASH_ATTN attention backend out of potential backends: ['FLASH_ATTN', 'FLASHINFER', 'TRITON_ATTN', 'FLEX_ATTENTION'].",
+    "(EngineCore pid=36995) INFO 11-27 15:24:33 [utils.py:381] Using LBNHC KV cache layout.",
+    "(EngineCore pid=36995) INFO 11-27 15:24:35 [gpu_worker.py:676] Initial free memory 10.93 GiB, reserved 6.06 GiB memory for KV Cache as specified by kv_cache_memory_bytes config and skipped memory profiling. This does not respect the gpu_memory_utilization config. Only use kv_cache_memory_bytes config when you want manual control of KV cache memory size. If OOM'ed, check the difference of initial f",
+    "(EngineCore pid=36995) INFO 11-27 15:24:35 [kv_cache_utils.py:1147] GPU KV cache size: 227,024 tokens, Maximum concurrency for 8,192 tokens per request: 27.71x",
+    "(EngineCore pid=36995) INFO 11-27 15:24:35 [core.py:412] init engine (profile, create kv cache, warmup model) took 2.39 s",
+    "(EngineCore pid=36995) WARNING 11-27 15:24:36 [vllm.py:1778] Enforce eager set, disabling torch.compile, CUDAGraphs, and JIT kernel warmup. This is equivalent to setting -cc.mode=none -cc.cudagraph_mode=none and --kernel_config.enable_jit_warmup=False",
+    "(EngineCore pid=36995) WARNING 11-27 15:24:36 [vllm.py:1802] Inductor compilation was disabled by user settings, optimizations settings that are only active during inductor compilation will be ignored.",
+    "(EngineCore pid=36995) INFO 11-27 15:24:36 [compilation.py:317] Enabled custom fusions: norm_quant, act_quant",
+    "(APIServer pid=36807) INFO 11-27 15:24:47 [loggers.py:335] Engine 000: Avg prompt throughput: 87.7 tokens/s, Avg generation throughput: 31.2 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.2%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:24:57 [loggers.py:335] Engine 000: Avg prompt throughput: 50.0 tokens/s, Avg generation throughput: 40.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.3%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:25:07 [loggers.py:335] Engine 000: Avg prompt throughput: 100.0 tokens/s, Avg generation throughput: 62.5 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:25:17 [loggers.py:335] Engine 000: Avg prompt throughput: 200.0 tokens/s, Avg generation throughput: 75.4 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 0.5%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:25:27 [loggers.py:335] Engine 000: Avg prompt throughput: 200.0 tokens/s, Avg generation throughput: 94.0 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.1%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:25:37 [loggers.py:335] Engine 000: Avg prompt throughput: 200.0 tokens/s, Avg generation throughput: 148.8 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.2%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:25:47 [loggers.py:335] Engine 000: Avg prompt throughput: 200.0 tokens/s, Avg generation throughput: 154.0 tokens/s, Running: 4 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.3%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:25:57 [loggers.py:335] Engine 000: Avg prompt throughput: 650.0 tokens/s, Avg generation throughput: 259.7 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 1.8%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:26:07 [loggers.py:335] Engine 000: Avg prompt throughput: 550.0 tokens/s, Avg generation throughput: 292.8 tokens/s, Running: 8 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.0%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:26:17 [loggers.py:335] Engine 000: Avg prompt throughput: 799.9 tokens/s, Avg generation throughput: 355.8 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.3%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:26:27 [loggers.py:335] Engine 000: Avg prompt throughput: 800.0 tokens/s, Avg generation throughput: 548.8 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 4.6%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:26:37 [loggers.py:335] Engine 000: Avg prompt throughput: 799.9 tokens/s, Avg generation throughput: 551.9 tokens/s, Running: 16 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.0%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:26:47 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.2 tokens/s, Avg generation throughput: 706.5 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:26:57 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.7 tokens/s, Avg generation throughput: 943.8 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:27:07 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.7 tokens/s, Avg generation throughput: 959.8 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 9.5%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:27:17 [loggers.py:335] Engine 000: Avg prompt throughput: 3199.6 tokens/s, Avg generation throughput: 731.9 tokens/s, Running: 64 reqs, Waiting: 0 reqs, GPU KV cache usage: 15.6%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:27:27 [loggers.py:335] Engine 000: Avg prompt throughput: 2300.1 tokens/s, Avg generation throughput: 1656.0 tokens/s, Running: 54 reqs, Waiting: 2 reqs, GPU KV cache usage: 12.6%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:27:37 [loggers.py:335] Engine 000: Avg prompt throughput: 1550.0 tokens/s, Avg generation throughput: 1874.5 tokens/s, Running: 56 reqs, Waiting: 0 reqs, GPU KV cache usage: 17.4%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:27:47 [loggers.py:335] Engine 000: Avg prompt throughput: 2549.9 tokens/s, Avg generation throughput: 1686.0 tokens/s, Running: 64 reqs, Waiting: 0 reqs, GPU KV cache usage: 21.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:27:57 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.7 tokens/s, Avg generation throughput: 1011.4 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.5%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:28:07 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.2 tokens/s, Avg generation throughput: 994.7 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.6%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:28:17 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.6 tokens/s, Avg generation throughput: 985.3 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.8%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:28:27 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.6 tokens/s, Avg generation throughput: 879.8 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.4%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:28:37 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.9 tokens/s, Avg generation throughput: 954.5 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.4%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:28:47 [loggers.py:335] Engine 000: Avg prompt throughput: 1599.7 tokens/s, Avg generation throughput: 975.8 tokens/s, Running: 32 reqs, Waiting: 0 reqs, GPU KV cache usage: 10.4%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:28:57 [loggers.py:335] Engine 000: Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 236.7 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:29:07 [loggers.py:335] Engine 000: Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 36.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:29:17 [loggers.py:335] Engine 000: Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 36.6 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:29:27 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 41.0 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:29:37 [loggers.py:335] Engine 000: Avg prompt throughput: 1200.0 tokens/s, Avg generation throughput: 57.0 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.5%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:29:47 [loggers.py:335] Engine 000: Avg prompt throughput: 1200.0 tokens/s, Avg generation throughput: 65.6 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.4%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:29:57 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 78.2 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:30:07 [loggers.py:335] Engine 000: Avg prompt throughput: 1200.0 tokens/s, Avg generation throughput: 67.0 tokens/s, Running: 2 reqs, Waiting: 0 reqs, GPU KV cache usage: 5.6%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:30:17 [loggers.py:335] Engine 000: Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 54.8 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:30:27 [loggers.py:335] Engine 000: Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 37.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:30:37 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 39.4 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:30:47 [loggers.py:335] Engine 000: Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 37.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:30:57 [loggers.py:335] Engine 000: Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 35.5 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:31:07 [loggers.py:335] Engine 000: Avg prompt throughput: 600.0 tokens/s, Avg generation throughput: 36.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.7%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:31:17 [loggers.py:335] Engine 000: Avg prompt throughput: 0.0 tokens/s, Avg generation throughput: 39.9 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) INFO 11-27 15:31:27 [loggers.py:335] Engine 000: Avg prompt throughput: 599.9 tokens/s, Avg generation throughput: 36.1 tokens/s, Running: 1 reqs, Waiting: 0 reqs, GPU KV cache usage: 2.8%, Prefix cache hit rate: 0.0%",
+    "(APIServer pid=36807) WARNING 11-27 15:31:33 [utils.py:648] [shutdown] Process manager: force killing remaining processes count=1",
+    "(APIServer pid=36807) WARNING 11-27 15:31:33 [utils.py:653] [shutdown] Process manager: force killing remaining process EngineCore pid 36995",
+    "/usr/lib/python3.12/multiprocessing/resource_tracker.py:254: UserWarning: resource_tracker: There appear to be 1 leaked semaphore objects to clean up at shutdown",
+    "warnings.warn('resource_tracker: There appear to be %d '"
+  ],
+  "finished_at": "2026-11-27T15:31:33.632646+01:00"
+}
