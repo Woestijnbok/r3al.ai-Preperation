@@ -1,0 +1,31 @@
+$ /home/artuur/r3al.ai-Preperation/.venv/bin/python /home/artuur/r3al.ai-Preperation/week-2/sweep.py --url http://127.0.0.1:8000 --workloads chat,long --max-minutes 10 --request-timeout 60 --out-dir /home/artuur/r3al.ai-Preperation/week-4/results/20261127-144352_spec_ngram_4/sweep
+Sweep 20261127-144515_sweep  (time budget 10 min)
+PRACTICE-SIZE SAMPLE: 1 warmup + 2 measured rounds per user per level, 1 screening repeat, 3 repeats only at the boundary, one long-running server. p95/p99 are not trustworthy. The brief requires >=2 min warmup and 3 independent trials of >=10 min and >=1,000 requests for finalists, plus refinement between the last pass and first fail.
+
+[chat] screening: levels [1, 2, 4, 8, 16, 32, 64]
+  chat  c=1   repeat 1: TTFT p95 76 ms, decode p05 79.7 tok/s, 80 tok/s total -> PASS  (12s)
+  chat  c=2   repeat 1: TTFT p95 91 ms, decode p05 77.3 tok/s, 151 tok/s total -> PASS  (12s)
+  chat  c=4   repeat 1: TTFT p95 144 ms, decode p05 57.5 tok/s, 175 tok/s total -> PASS  (16s)
+  chat  c=8   repeat 1: TTFT p95 348 ms, decode p05 51.0 tok/s, 324 tok/s total -> PASS  (17s)
+  chat  c=16  repeat 1: TTFT p95 520 ms, decode p05 32.2 tok/s, 446 tok/s total -> PASS  (26s)
+  chat  c=32  repeat 1: TTFT p95 586 ms, decode p05 18.2 tok/s, 498 tok/s total -> FAIL (compliant_share>=95%, itl_p95<=100ms, decode_p05>=20tok/s)  (44s)
+[chat] boundary check: c=16, repeats 2..3
+  chat  c=16  repeat 2: TTFT p95 347 ms, decode p05 33.1 tok/s, 420 tok/s total -> PASS  (26s)
+  chat  c=16  repeat 3: TTFT p95 535 ms, decode p05 32.7 tok/s, 431 tok/s total -> PASS  (26s)
+
+[long] screening: levels [1, 2, 4, 8, 16]
+  long  c=1   repeat 1: TTFT p95 877 ms, decode p05 62.0 tok/s, 75 tok/s total -> PASS  (24s)
+  long  c=2   repeat 1: TTFT p95 912 ms, decode p05 47.6 tok/s, 91 tok/s total -> PASS  (33s)
+  long  c=4   repeat 1: TTFT p95 1533 ms, decode p05 27.9 tok/s, 108 tok/s total -> FAIL (compliant_share>=95%, ttft_p95<=1s)  (56s)
+[long] boundary check: c=2, repeats 2..3
+  long  c=2   repeat 2: TTFT p95 1382 ms, decode p05 47.3 tok/s, 87 tok/s total -> FAIL (compliant_share>=95%, ttft_p95<=1s)  (34s)
+[long] boundary check: c=1, repeats 2..3
+  long  c=1   repeat 2: TTFT p95 895 ms, decode p05 62.7 tok/s, 76 tok/s total -> PASS  (24s)
+  long  c=1   repeat 3: TTFT p95 921 ms, decode p05 53.9 tok/s, 50 tok/s total -> PASS  (31s)
+
+Done in 6.3 min.  Details: /home/artuur/r3al.ai-Preperation/week-4/results/20261127-144352_spec_ngram_4/sweep/20261127-144515_sweep/sweep.json
+
+  chat  Cmax = 16   (first failure at c=32: compliant_share>=95%, itl_p95<=100ms, decode_p05>=20tok/s)
+  long  Cmax = 1   (first failure at c=2: compliant_share>=95%, ttft_p95<=1s)
+
+  Reminder: practice-size sample, see disclaimer above.

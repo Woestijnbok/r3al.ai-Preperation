@@ -1,0 +1,21 @@
+$ /home/artuur/r3al.ai-Preperation/.venv/bin/python /home/artuur/r3al.ai-Preperation/week-4/quant/eval_quality.py --url http://127.0.0.1:8000 --out-dir /home/artuur/r3al.ai-Preperation/week-4/results/20261127-144352_spec_ngram_4/eval
+Eval 20261127-145135_gsm8k_n1319: 1319 GSM8K questions, greedy, concurrency 32
+  100/1319 answered
+  200/1319 answered
+  300/1319 answered
+  400/1319 answered
+  500/1319 answered
+  600/1319 answered
+  700/1319 answered
+  800/1319 answered
+  900/1319 answered
+  1000/1319 answered
+  1100/1319 answered
+  1200/1319 answered
+  1300/1319 answered
+  1319/1319 answered
+
+Accuracy: 979/1319 = 74.22%   (failed requests 0, truncated 47, extraction {'boxed': 1261, 'last_number': 58, 'none': 0})
+Took 330 s.
+Speculative decoding: 0.487 accepted per draft, acceptance rate 0.122
+Results: /home/artuur/r3al.ai-Preperation/week-4/results/20261127-144352_spec_ngram_4/eval/20261127-145135_gsm8k_n1319

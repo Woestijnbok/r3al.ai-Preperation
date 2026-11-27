@@ -1,0 +1,36 @@
+# Task 6: speculative decoding with an N-GRAM drafter, 4 tokens deep.
+#
+# How the n-gram drafter guesses: it takes the last 2..4 tokens of the text so
+# far (prompt + answer), searches for the same sequence EARLIER in that text,
+# and proposes the 4 tokens that followed it there ("prompt lookup").
+# No draft model, so (almost) no extra VRAM. The 1.5B model then checks the 4
+# guesses in ONE forward pass: it keeps the guesses up to the first one it
+# disagrees with, puts its own token there, and drops the rest. The output
+# follows the target model exactly (rejection sampling keeps the configured
+# sampling distribution; with greedy decoding the text should be identical).
+#
+# vLLM counts drafted and accepted tokens in /metrics; loadgen saves those
+# metrics before/after every run, and compare.py turns them into the
+# "accepted per draft" columns (0 = every guess wasted, 4 = every guess right).
+#
+# Run with --mode both: the sweep shows speed at every load; the GSM8K eval
+# shows acceptance on REAL text and checks that answers stay the same.
+name: spec_ngram_4
+description: >
+  --speculative-config ngram, num_speculative_tokens 4, prompt_lookup_min 2,
+  prompt_lookup_max 4; everything else as baseline A.
+hypothesis: >
+  Sweep (random filler-word prompts, sampled at temperature 0.7): few n-gram
+  matches, low acceptance (< 0.5 accepted per draft), so ITL at c=1 barely
+  improves; at c=32 the verify work costs throughput (out tok/s flat or
+  lower) and chat Cmax does not rise. GSM8K (greedy, answers reuse numbers
+  and phrases from the question): clearly higher acceptance and a shorter
+  eval time than baseline A's 215 s. Answers identical to baseline A apart
+  from a handful of batching-noise differences; accuracy within noise.
+extra_flags:
+  - "--speculative-config"
+  - '{"method": "ngram", "num_speculative_tokens": 4, "prompt_lookup_min": 2, "prompt_lookup_max": 4}'
+sweep:
+  workloads: chat,long
+  max_minutes: 10
+  request_timeout: 60

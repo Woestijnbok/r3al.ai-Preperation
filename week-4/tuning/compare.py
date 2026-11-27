@@ -61,6 +61,11 @@ POINTS = [
     ("long", 1, "ttft_p95_ms", "long c1 TTFT p95 ms", "{:.0f}"),
 ]
 
+# Speculative decoding (task 6): accepted draft tokens per verify step at
+# these points, from the vLLM counters loadgen saves before/after each run.
+SPEC_POINTS = [("chat", 1), ("chat", 32)]
+SPEC_PREFIX = "vllm:spec_decode_num_"
+
 # For these points, also show the % change against the baseline.
 DELTA_POINTS = {("chat", 32, "ttft_p95_ms"), ("chat", 32, "itl_p95_ms"),
                 ("chat", 32, "output_tok_s"), ("long", 1, "ttft_p95_ms")}
@@ -86,6 +91,7 @@ def load_run(run_json: Path) -> dict | None:
         "peak_vram_mib": run.get("peak_vram_used_mib_during_sweep"),
         "cmax": run.get("cmax") or {},
         "points": {},
+        "spec": {},
     }
     sweep_path = run.get("sweep_json")
     if not sweep_path or not (REPO / sweep_path).exists():
@@ -101,7 +107,33 @@ def load_run(run_json: Path) -> dict | None:
             and r.get("key_numbers") and r["key_numbers"].get(key) is not None
         ]
         row["points"][(wl, conc, key)] = values
+
+    # Acceptance: sum the counter increases over all repeats at the level.
+    for wl, conc in SPEC_POINTS:
+        drafts = accepted = 0.0
+        found = False
+        for r in sweep.get("runs", []):
+            if r["workload"] != wl or r["concurrency"] != conc or not r.get("run_dir"):
+                continue
+            manifest = REPO / r["run_dir"] / "manifest.json"
+            if not manifest.exists():
+                continue
+            m = json.loads(manifest.read_text())
+            before, after = m.get("vllm_metrics_before", {}), m.get("vllm_metrics_after", {})
+            if not any(k.startswith(SPEC_PREFIX) for k in after):
+                continue   # no speculative decoding in this run
+            found = True
+            drafts += metric_delta(before, after, SPEC_PREFIX + "drafts_total")
+            accepted += metric_delta(before, after, SPEC_PREFIX + "accepted_tokens_total")
+        row["spec"][(wl, conc)] = (accepted / drafts) if (found and drafts) else None
     return row
+
+
+def metric_delta(before: dict, after: dict, name: str) -> float:
+    """Increase of one counter during a run, summed over its label sets."""
+    def total(m):
+        return sum(v for k, v in m.items() if k.split("{")[0] == name)
+    return total(after) - total(before)
 
 
 # ============================================================================
@@ -169,6 +201,7 @@ def main() -> None:
         header.append(title)
         if (wl, conc, key) in DELTA_POINTS:
             header.append("vs base")
+    header += [f"spec acc/draft {wl} c{c}" for wl, c in SPEC_POINTS]
     header += ["startup s", "peak VRAM MiB"]
 
     lines = ["| " + " | ".join(header) + " |", "|" + "---|" * len(header)]
@@ -181,6 +214,9 @@ def main() -> None:
                 is_base = base is not None and r is base
                 cells.append("(base)" if is_base else
                              fmt_delta(values, base["points"].get((wl, conc, key), []) if base else []))
+        for wl, c in SPEC_POINTS:
+            v = r["spec"].get((wl, c))
+            cells.append("-" if v is None else f"{v:.2f}")
         cells.append("-" if r["startup_s"] is None else f"{r['startup_s']:.0f}")
         cells.append("-" if r["peak_vram_mib"] is None else str(r["peak_vram_mib"]))
         lines.append("| " + " | ".join(cells) + " |")
@@ -192,6 +228,7 @@ def main() -> None:
         f"'vs base': change of the median against the newest '{args.baseline}' run"
         + ("" if base else " (none found: no deltas)") + ".",
         "For TTFT and ITL lower is better; for out tok/s higher is better.",
+        "spec acc/draft: accepted draft tokens per verify step ('-' = no speculative decoding).",
         "Peak VRAM includes what Windows uses (~1.2 GiB); 12,288 MiB total, >= 10% headroom = <= 11,059 MiB.",
         "Practice-size sweeps: a difference inside the baseline's own repeat range is noise, not a result.",
     ]

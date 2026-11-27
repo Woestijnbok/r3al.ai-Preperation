@@ -78,6 +78,7 @@ def load_evals() -> list[dict]:
             "profile": run["profile_name"],
             "summary": summary,
             "scores": {r["index"]: 100 * r["correct"] for r in rows},
+            "predictions": {r["index"]: r["prediction"] for r in rows},
         })
     return evals
 
@@ -92,16 +93,20 @@ def contract_key(summary: dict) -> str:
 def compare(ref: dict, cand: dict, label: str, rng: np.random.Generator) -> list[str]:
     """One table row: reference vs candidate, paired by question index."""
     if contract_key(ref["summary"]) != contract_key(cand["summary"]):
-        return [label, "-", "-", "-", "-", "-", "-", "REFUSED: different eval contract", cand["folder"]]
+        return [label] + ["-"] * 9 + ["REFUSED: different eval contract", cand["folder"]]
     ids = sorted(set(ref["scores"]) & set(cand["scores"]))
     if len(ids) != len(ref["scores"]) or len(ids) != len(cand["scores"]):
-        return [label, "-", "-", "-", "-", "-", "-", "REFUSED: different question sets", cand["folder"]]
+        return [label] + ["-"] * 9 + ["REFUSED: different question sets", cand["folder"]]
 
     r = np.array([ref["scores"][i] for i in ids], dtype=float)
     c = np.array([cand["scores"][i] for i in ids], dtype=float)
     mean_diff, (lo, hi) = paired_bootstrap(r, c, rng)
     ref_only = int(((r == 100) & (c == 0)).sum())
     cand_only = int(((r == 0) & (c == 100)).sum())
+    # Exactness check (task 6): on how many questions did the final answer
+    # differ at all? Speculative decoding should give (almost) none.
+    differ = sum(ref["predictions"][i] != cand["predictions"][i] for i in ids)
+    spec = cand["summary"].get("spec_decode") or {}
     return [
         label,
         str(len(ids)),
@@ -110,6 +115,9 @@ def compare(ref: dict, cand: dict, label: str, rng: np.random.Generator) -> list
         f"{mean_diff:+.2f}",
         f"[{lo:+.2f}, {hi:+.2f}]",
         f"{ref_only} / {cand_only}",
+        str(differ),
+        f"{ref['summary']['elapsed_s']:.0f} / {cand['summary']['elapsed_s']:.0f}",
+        "-" if spec.get("accepted_per_draft") is None else f"{spec['accepted_per_draft']:.2f}",
         verdict(lo, hi),
         cand["folder"],
     ]
@@ -135,7 +143,8 @@ def main() -> None:
 
     rng = np.random.default_rng(SEED)
     header = ["candidate", "n", "acc ref %", "acc cand %", "diff (pts)", "95% CI",
-              "ref only / cand only", "verdict", "candidate run"]
+              "ref only / cand only", "answers differ", "eval s ref / cand", "spec acc/draft",
+              "verdict", "candidate run"]
     rows = []
     if len(refs) >= 2:
         rows.append(compare(refs[-2], ref, f"{args.reference} (repeat: noise floor)", rng))
@@ -152,6 +161,9 @@ def main() -> None:
         f"Rule: PASS if the CI lower bound >= {MARGIN:+.0f} point; inconclusive counts as FAIL.",
         f"Paired percentile bootstrap, {N_BOOT:,} resamples, seed {SEED} (week-2/bootstrap.py).",
         "Scores: 100 = correct, 0 = wrong; failed requests score 0 and stay in.",
+        "answers differ: questions where the extracted final answer is not the same (exactness check).",
+        "eval s: wall time of the whole eval (not a benchmark, but a fair same-day comparison).",
+        "spec acc/draft: accepted draft tokens per verify step during the eval ('-' = no speculation).",
     ]
     if not rows:
         notes.insert(0, "(no candidate evals yet: run a profile with --mode eval)")

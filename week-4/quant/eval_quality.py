@@ -78,6 +78,10 @@ import httpx
 
 HERE = Path(__file__).resolve().parent          # week-4/quant
 REPO = HERE.parents[1]
+
+# Reuse week-2's parser for the server's /metrics page (Prometheus text).
+sys.path.insert(0, str(REPO / "week-2"))
+from loadgen import parse_prometheus, sum_metric  # noqa: E402
 DATA = HERE / "data" / "gsm8k_test.jsonl"
 DATA_SOURCE = ("https://raw.githubusercontent.com/openai/grade-school-math/"
                "3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl")
@@ -151,6 +155,46 @@ def is_correct(pred: str | None, gold: str) -> bool:
     if p is None or g is None:
         return False
     return abs(p - g) < 1e-6
+
+
+# ============================================================================
+# SPECULATIVE-DECODING COUNTERS (added in task 6)
+# ============================================================================
+
+
+def get_metrics(url: str) -> dict:
+    try:
+        return parse_prometheus(httpx.get(f"{url}/metrics", timeout=10).text)
+    except httpx.HTTPError:
+        return {}
+
+
+def spec_decode_stats(before: dict, after: dict) -> dict | None:
+    """How well the drafter guessed DURING this eval, from vLLM's counters.
+
+      drafts        draft steps (one per request per verify pass)
+      draft_tokens  tokens proposed (drafts x depth, when a draft was made)
+      accepted      proposed tokens the target model agreed with
+
+    accepted_per_draft = accepted / drafts : free tokens per verify pass (0..depth)
+    acceptance_rate    = accepted / draft_tokens
+
+    None when the server has no speculative decoding (counters absent)."""
+    def delta(name: str) -> float:
+        return sum_metric(after, name) - sum_metric(before, name)
+
+    drafts = delta("vllm:spec_decode_num_drafts_total")
+    proposed = delta("vllm:spec_decode_num_draft_tokens_total")
+    accepted = delta("vllm:spec_decode_num_accepted_tokens_total")
+    if not any(k.startswith("vllm:spec_decode") for k in after):
+        return None
+    return {
+        "drafts": drafts,
+        "draft_tokens": proposed,
+        "accepted_tokens": accepted,
+        "accepted_per_draft": round(accepted / drafts, 3) if drafts else None,
+        "acceptance_rate": round(accepted / proposed, 3) if proposed else None,
+    }
 
 
 # ============================================================================
@@ -238,9 +282,11 @@ def main() -> None:
     out.mkdir(parents=True)
 
     print(f"Eval {eval_id}: {len(tasks)} GSM8K questions, greedy, concurrency {args.concurrency}")
+    metrics_before = get_metrics(args.url)
     t0 = time.perf_counter()
     results = asyncio.run(run_all(args, tasks))
     elapsed = time.perf_counter() - t0
+    spec = spec_decode_stats(metrics_before, get_metrics(args.url))
 
     with open(out / "results.jsonl", "w") as f:
         for r in results:
@@ -276,6 +322,7 @@ def main() -> None:
         "mean_completion_tokens": round(
             sum(r["completion_tokens"] or 0 for r in results if r["ok"]) / max(1, n - failed), 1),
         "elapsed_s": round(elapsed, 1),
+        "spec_decode": spec,
         "server": {"url": args.url, "version": version, "models": models},
         "eval_script_sha256": sha256_of_file(Path(__file__).resolve()),
     }
@@ -284,6 +331,9 @@ def main() -> None:
     print(f"\nAccuracy: {correct}/{n} = {summary['accuracy_pct']}%   "
           f"(failed requests {failed}, truncated {truncated}, extraction {methods})")
     print(f"Took {elapsed:.0f} s.")
+    if spec:
+        print(f"Speculative decoding: {spec['accepted_per_draft']} accepted per draft, "
+              f"acceptance rate {spec['acceptance_rate']}")
     print(f"Results: {out}")
 
 

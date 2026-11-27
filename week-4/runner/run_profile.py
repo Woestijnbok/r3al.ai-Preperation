@@ -564,6 +564,8 @@ def main() -> None:
                 "n": ev.get("n"),
                 "failed_requests": ev.get("failed_requests"),
                 "truncated_at_max_tokens": ev.get("truncated_at_max_tokens"),
+                "elapsed_s": ev.get("elapsed_s"),
+                "spec_decode": ev.get("spec_decode"),   # None without speculative decoding
             }
         if server_log.exists():
             record["server_log_highlights"] = server_log_highlights(server_log)
